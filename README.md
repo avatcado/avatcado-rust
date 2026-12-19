@@ -12,7 +12,7 @@ Validate VAT, Australian GST and EORI numbers, retrieve VAT rates, submit checks
 
 ## Install
 
-**0.1.0 is a release candidate.** Publication to crates.io is pending. To try it from this checkout, run `cargo run --locked --example checkout`. After release, add the crate and enable Tokio macros and a runtime in your application.
+This guide covers 0.1.0. To try it from a checkout, run `cargo run --locked --example checkout`. In your application, add the crate and enable Tokio macros and a runtime.
 
 ```toml
 [dependencies]

@@ -2,7 +2,7 @@
 
 | Version | Minimum Rust | Edition | Runtime | Features |
 | --- | --- | --- | --- | --- |
-| 0.1.0 candidate | 1.90.0 | 2024 | Tokio 1 with time | `http` by default, or no default features |
+| 0.1.0 | 1.90.0 | 2024 | Tokio 1 with time | `http` by default, or no default features |
 
 The SDK targets server processes. CI tests both feature sets on Ubuntu with the minimum compiler and Rust 1.100.0. The installed consumer uses Rust 1.100.0. Run the same checks from a macOS checkout with Xcode Command Line Tools. The default TLS provider also needs a C compiler. Keeping the application lockfile in version control helps preserve a working build on the minimum compiler.
 
