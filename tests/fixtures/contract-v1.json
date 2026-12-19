@@ -1,0 +1,2615 @@
+{
+  "version": 1,
+  "webhook_secret": "synthetic-webhook-key-v1",
+  "cases": [
+    {
+      "id": "valid",
+      "operation": "validateVatNumber",
+      "account": "free",
+      "request": {
+        "method": "GET",
+        "path": "/v1/validate?vat_number=DE111111111",
+        "headers": {
+          "x-request-id": "sdk-valid"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "sdk-valid"
+        },
+        "body": {
+          "data": {
+            "valid": true,
+            "vat_number": "DE111111111",
+            "country_code": "DE",
+            "company": {
+              "name": "Test GmbH",
+              "address": "Berlin, Germany"
+            },
+            "requested_at": "2026-01-15T12:00:00.000Z"
+          },
+          "meta": {
+            "request_id": "sdk-valid",
+            "request_duration_ms": 0,
+            "mode": "test",
+            "source": "test",
+            "source_status": "live",
+            "cached": false,
+            "stale": false
+          }
+        }
+      }
+    },
+    {
+      "id": "missing-details",
+      "operation": "validateVatNumber",
+      "account": "pro",
+      "request": {
+        "method": "GET",
+        "path": "/v1/validate?vat_number=DE222222222",
+        "headers": {
+          "x-request-id": "sdk-missing-details"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "sdk-missing-details"
+        },
+        "body": {
+          "data": {
+            "valid": true,
+            "vat_number": "DE222222222",
+            "country_code": "DE",
+            "company": null,
+            "requested_at": "2026-01-15T12:00:00.000Z"
+          },
+          "meta": {
+            "request_id": "sdk-missing-details",
+            "request_duration_ms": 0,
+            "mode": "test",
+            "source": "test",
+            "source_status": "live",
+            "cached": false,
+            "stale": false
+          }
+        }
+      }
+    },
+    {
+      "id": "invalid",
+      "operation": "validateVatNumber",
+      "account": "pro",
+      "request": {
+        "method": "GET",
+        "path": "/v1/validate?vat_number=DE000000000",
+        "headers": {
+          "x-request-id": "sdk-invalid"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "sdk-invalid"
+        },
+        "body": {
+          "data": {
+            "valid": false,
+            "vat_number": "DE000000000",
+            "country_code": "DE",
+            "company": null,
+            "requested_at": "2026-01-15T12:00:00.000Z"
+          },
+          "meta": {
+            "request_id": "sdk-invalid",
+            "request_duration_ms": 0,
+            "mode": "test",
+            "source": "test",
+            "source_status": "live",
+            "cached": false,
+            "stale": false
+          }
+        }
+      }
+    },
+    {
+      "id": "malformed",
+      "operation": "validateVatNumber",
+      "account": "pro",
+      "request": {
+        "method": "GET",
+        "path": "/v1/validate?vat_number=DE123",
+        "headers": {
+          "x-request-id": "sdk-malformed"
+        }
+      },
+      "response": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "sdk-malformed"
+        },
+        "body": {
+          "error": {
+            "code": "invalid_vat_format",
+            "message": "DE VAT numbers must be 9 digits (e.g. DE123456789)",
+            "docs_url": "https://docs.avatcado.com/errors/invalid_vat_format",
+            "vat_number": "DE123"
+          },
+          "meta": {
+            "request_id": "sdk-malformed"
+          }
+        }
+      }
+    },
+    {
+      "id": "unavailable",
+      "operation": "validateVatNumber",
+      "account": "pro",
+      "request": {
+        "method": "GET",
+        "path": "/v1/validate?vat_number=DE999999999",
+        "headers": {
+          "x-request-id": "sdk-unavailable"
+        }
+      },
+      "response": {
+        "status": 503,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "sdk-unavailable"
+        },
+        "body": {
+          "error": {
+            "code": "upstream_unavailable",
+            "message": "Upstream service returned an error",
+            "docs_url": "https://docs.avatcado.com/errors/upstream_unavailable",
+            "vat_number": "DE999999999"
+          },
+          "meta": {
+            "request_id": "sdk-unavailable"
+          }
+        }
+      }
+    },
+    {
+      "id": "gst",
+      "operation": "validateVatNumber",
+      "account": "pro",
+      "request": {
+        "method": "GET",
+        "path": "/v1/validate?vat_number=AU51824753556",
+        "headers": {
+          "x-request-id": "sdk-gst"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "sdk-gst"
+        },
+        "body": {
+          "data": {
+            "valid": true,
+            "vat_number": "AU51824753556",
+            "country_code": "AU",
+            "company": {
+              "name": "Test Company",
+              "address": "Test Address"
+            },
+            "requested_at": "2026-01-15T12:00:00.000Z"
+          },
+          "meta": {
+            "request_id": "sdk-gst",
+            "request_duration_ms": 0,
+            "mode": "test",
+            "source": "test",
+            "source_status": "live",
+            "cached": false,
+            "stale": false
+          }
+        }
+      }
+    },
+    {
+      "id": "not-registered",
+      "operation": "validateVatNumber",
+      "account": "pro",
+      "request": {
+        "method": "GET",
+        "path": "/v1/validate?vat_number=CH222222225",
+        "headers": {
+          "x-request-id": "sdk-not-registered"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "sdk-not-registered"
+        },
+        "body": {
+          "data": {
+            "valid": false,
+            "vat_number": "CH222222225",
+            "country_code": "CH",
+            "company": {
+              "name": "Test GmbH (not VAT-registered)",
+              "address": "Bern, Switzerland"
+            },
+            "requested_at": "2026-01-15T12:00:00.000Z"
+          },
+          "meta": {
+            "request_id": "sdk-not-registered",
+            "request_duration_ms": 0,
+            "mode": "test",
+            "source": "test",
+            "source_status": "live",
+            "cached": false,
+            "stale": false
+          }
+        }
+      }
+    },
+    {
+      "id": "requester",
+      "operation": "validateVatNumber",
+      "account": "pro",
+      "request": {
+        "method": "GET",
+        "path": "/v1/validate?vat_number=DE111111111&requester_vat_number=NL111111111B01",
+        "headers": {
+          "x-request-id": "sdk-requester"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "sdk-requester"
+        },
+        "body": {
+          "data": {
+            "valid": true,
+            "vat_number": "DE111111111",
+            "country_code": "DE",
+            "company": {
+              "name": "Test GmbH",
+              "address": "Berlin, Germany"
+            },
+            "consultation_number": "WAPITEST000001",
+            "requested_at": "2026-01-15T12:00:00.000Z"
+          },
+          "meta": {
+            "request_id": "sdk-requester",
+            "request_duration_ms": 0,
+            "mode": "test",
+            "source": "test",
+            "source_status": "live",
+            "cached": false,
+            "stale": false
+          }
+        }
+      }
+    },
+    {
+      "id": "stale",
+      "operation": "validateVatNumber",
+      "account": "pro",
+      "request": {
+        "method": "GET",
+        "path": "/v1/validate?vat_number=DE555555555",
+        "headers": {
+          "x-request-id": "sdk-stale"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "sdk-stale"
+        },
+        "body": {
+          "data": {
+            "valid": true,
+            "vat_number": "DE555555555",
+            "country_code": "DE",
+            "company": {
+              "name": "Test GmbH (stale)",
+              "address": "Berlin, Germany"
+            },
+            "requested_at": "2026-01-15T12:00:00.000Z"
+          },
+          "meta": {
+            "request_id": "sdk-stale",
+            "request_duration_ms": 0,
+            "mode": "test",
+            "source": "test",
+            "source_status": "unavailable",
+            "cached": true,
+            "stale": true,
+            "cached_at": "2026-01-15T12:00:00.000Z"
+          }
+        }
+      }
+    },
+    {
+      "id": "stale-requester",
+      "operation": "validateVatNumber",
+      "account": "pro",
+      "request": {
+        "method": "GET",
+        "path": "/v1/validate?vat_number=DE555555555&requester_vat_number=NL111111111B01",
+        "headers": {
+          "x-request-id": "sdk-stale-requester"
+        }
+      },
+      "response": {
+        "status": 503,
+        "headers": {
+          "content-type": "application/json",
+          "retry-after": "300",
+          "x-request-id": "sdk-stale-requester"
+        },
+        "body": {
+          "error": {
+            "code": "upstream_member_state_unavailable",
+            "message": "VIES member state DE is currently unavailable",
+            "docs_url": "https://docs.avatcado.com/errors/upstream_member_state_unavailable",
+            "vat_number": "DE555555555",
+            "requester_vat_number": "NL111111111B01"
+          },
+          "meta": {
+            "request_id": "sdk-stale-requester"
+          }
+        }
+      }
+    },
+    {
+      "id": "stale-accepted",
+      "operation": "validateVatNumber",
+      "account": "pro",
+      "request": {
+        "method": "GET",
+        "path": "/v1/validate?vat_number=DE555555555&requester_vat_number=NL111111111B01&cache=true",
+        "headers": {
+          "x-request-id": "sdk-stale-accepted"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "sdk-stale-accepted"
+        },
+        "body": {
+          "data": {
+            "valid": true,
+            "vat_number": "DE555555555",
+            "country_code": "DE",
+            "company": {
+              "name": "Test GmbH (stale)",
+              "address": "Berlin, Germany"
+            },
+            "consultation_number": "WAPITEST000001",
+            "requested_at": "2026-01-15T12:00:00.000Z"
+          },
+          "meta": {
+            "request_id": "sdk-stale-accepted",
+            "request_duration_ms": 0,
+            "mode": "test",
+            "source": "test",
+            "source_status": "unavailable",
+            "cached": true,
+            "stale": true,
+            "cached_at": "2026-01-15T12:00:00.000Z"
+          }
+        }
+      }
+    },
+    {
+      "id": "fallback",
+      "operation": "validateVatNumber",
+      "account": "pro",
+      "request": {
+        "method": "GET",
+        "path": "/v1/validate?vat_number=RO555555555",
+        "headers": {
+          "x-request-id": "sdk-fallback"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "sdk-fallback"
+        },
+        "body": {
+          "data": {
+            "valid": true,
+            "vat_number": "RO555555555",
+            "country_code": "RO",
+            "company": {
+              "name": "Test SRL",
+              "address": "Bucharest, Romania"
+            },
+            "requested_at": "2026-01-15T12:00:00.000Z"
+          },
+          "meta": {
+            "request_id": "sdk-fallback",
+            "request_duration_ms": 0,
+            "mode": "test",
+            "source": "anaf",
+            "source_status": "fallback",
+            "cached": false,
+            "stale": false
+          }
+        }
+      }
+    },
+    {
+      "id": "fallback-free",
+      "operation": "validateVatNumber",
+      "account": "free",
+      "request": {
+        "method": "GET",
+        "path": "/v1/validate?vat_number=RO555555555",
+        "headers": {
+          "x-request-id": "sdk-fallback-free"
+        }
+      },
+      "response": {
+        "status": 503,
+        "headers": {
+          "content-type": "application/json",
+          "retry-after": "300",
+          "x-request-id": "sdk-fallback-free"
+        },
+        "body": {
+          "error": {
+            "code": "upstream_member_state_unavailable",
+            "message": "VIES member state RO is currently unavailable. National register fallback (10 EU countries) is available on Pro and Business plans.",
+            "docs_url": "https://docs.avatcado.com/errors/upstream_member_state_unavailable",
+            "vat_number": "RO555555555"
+          },
+          "meta": {
+            "request_id": "sdk-fallback-free"
+          }
+        }
+      }
+    },
+    {
+      "id": "fallback-requester",
+      "operation": "validateVatNumber",
+      "account": "pro",
+      "request": {
+        "method": "GET",
+        "path": "/v1/validate?vat_number=RO555555555&requester_vat_number=NL111111111B01",
+        "headers": {
+          "x-request-id": "sdk-fallback-requester"
+        }
+      },
+      "response": {
+        "status": 503,
+        "headers": {
+          "content-type": "application/json",
+          "retry-after": "300",
+          "x-request-id": "sdk-fallback-requester"
+        },
+        "body": {
+          "error": {
+            "code": "upstream_member_state_unavailable",
+            "message": "VIES member state RO is currently unavailable. The national register was not consulted because requester_vat_number was supplied. Pass fallback=true to accept a register answer, which never carries a consultation_number.",
+            "docs_url": "https://docs.avatcado.com/errors/upstream_member_state_unavailable",
+            "vat_number": "RO555555555",
+            "requester_vat_number": "NL111111111B01"
+          },
+          "meta": {
+            "request_id": "sdk-fallback-requester"
+          }
+        }
+      }
+    },
+    {
+      "id": "fallback-disabled",
+      "operation": "validateVatNumber",
+      "account": "pro",
+      "request": {
+        "method": "GET",
+        "path": "/v1/validate?vat_number=RO555555555&fallback=false",
+        "headers": {
+          "x-request-id": "sdk-fallback-disabled"
+        }
+      },
+      "response": {
+        "status": 503,
+        "headers": {
+          "content-type": "application/json",
+          "retry-after": "300",
+          "x-request-id": "sdk-fallback-disabled"
+        },
+        "body": {
+          "error": {
+            "code": "upstream_member_state_unavailable",
+            "message": "VIES member state RO is currently unavailable",
+            "docs_url": "https://docs.avatcado.com/errors/upstream_member_state_unavailable",
+            "vat_number": "RO555555555"
+          },
+          "meta": {
+            "request_id": "sdk-fallback-disabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "fallback-accepted",
+      "operation": "validateVatNumber",
+      "account": "pro",
+      "request": {
+        "method": "GET",
+        "path": "/v1/validate?vat_number=RO555555555&requester_vat_number=NL111111111B01&cache=false&fallback=true",
+        "headers": {
+          "x-request-id": "sdk-fallback-accepted"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "sdk-fallback-accepted"
+        },
+        "body": {
+          "data": {
+            "valid": true,
+            "vat_number": "RO555555555",
+            "country_code": "RO",
+            "company": {
+              "name": "Test SRL",
+              "address": "Bucharest, Romania"
+            },
+            "requested_at": "2026-01-15T12:00:00.000Z"
+          },
+          "meta": {
+            "request_id": "sdk-fallback-accepted",
+            "request_duration_ms": 0,
+            "mode": "test",
+            "source": "anaf",
+            "source_status": "fallback",
+            "cached": false,
+            "stale": false
+          }
+        }
+      }
+    },
+    {
+      "id": "burst",
+      "operation": "validateVatNumber",
+      "account": "pro",
+      "request": {
+        "method": "GET",
+        "path": "/v1/validate?vat_number=DE666666666",
+        "headers": {
+          "x-request-id": "sdk-burst"
+        }
+      },
+      "response": {
+        "status": 429,
+        "headers": {
+          "content-type": "application/json",
+          "retry-after": "1",
+          "x-request-id": "sdk-burst"
+        },
+        "body": {
+          "error": {
+            "code": "burst_limit_exceeded",
+            "message": "Burst rate limit exceeded",
+            "docs_url": "https://docs.avatcado.com/errors/burst_limit_exceeded",
+            "vat_number": "DE666666666"
+          },
+          "meta": {
+            "request_id": "sdk-burst"
+          }
+        }
+      }
+    },
+    {
+      "id": "quota",
+      "operation": "validateVatNumber",
+      "account": "free",
+      "request": {
+        "method": "GET",
+        "path": "/v1/validate?vat_number=DE777777777",
+        "headers": {
+          "x-request-id": "sdk-quota"
+        }
+      },
+      "response": {
+        "status": 429,
+        "headers": {
+          "content-type": "application/json",
+          "retry-after": "1425600",
+          "x-request-id": "sdk-quota"
+        },
+        "body": {
+          "error": {
+            "code": "rate_limit_exceeded",
+            "message": "Monthly limit of 500 requests exceeded",
+            "docs_url": "https://docs.avatcado.com/errors/rate_limit_exceeded",
+            "vat_number": "DE777777777",
+            "plan": "free",
+            "limit": 500,
+            "resets_at": "2026-02-01T00:00:00.000Z",
+            "upgrade_url": "https://www.avatcado.com/dashboard/billing"
+          },
+          "meta": {
+            "request_id": "sdk-quota"
+          }
+        }
+      }
+    },
+    {
+      "id": "quota-business",
+      "operation": "validateVatNumber",
+      "account": "business",
+      "request": {
+        "method": "GET",
+        "path": "/v1/validate?vat_number=DE777777777",
+        "headers": {
+          "x-request-id": "sdk-quota-business"
+        }
+      },
+      "response": {
+        "status": 429,
+        "headers": {
+          "content-type": "application/json",
+          "retry-after": "1425600",
+          "x-request-id": "sdk-quota-business"
+        },
+        "body": {
+          "error": {
+            "code": "rate_limit_exceeded",
+            "message": "Monthly limit of 50000 requests exceeded",
+            "docs_url": "https://docs.avatcado.com/errors/rate_limit_exceeded",
+            "vat_number": "DE777777777",
+            "plan": "business",
+            "limit": 50000,
+            "resets_at": "2026-02-01T00:00:00.000Z"
+          },
+          "meta": {
+            "request_id": "sdk-quota-business"
+          }
+        }
+      }
+    },
+    {
+      "id": "auth",
+      "operation": "validateVatNumber",
+      "account": "unauthenticated",
+      "request": {
+        "method": "GET",
+        "path": "/v1/validate?vat_number=DE111111111",
+        "headers": {
+          "x-request-id": "sdk-auth"
+        }
+      },
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "sdk-auth"
+        },
+        "body": {
+          "error": {
+            "code": "unauthorized",
+            "message": "Missing or invalid API key",
+            "docs_url": "https://docs.avatcado.com/errors/unauthorized"
+          },
+          "meta": {
+            "request_id": "sdk-auth"
+          }
+        }
+      }
+    },
+    {
+      "id": "eori-eu",
+      "operation": "validateEoriNumber",
+      "account": "pro",
+      "request": {
+        "method": "GET",
+        "path": "/v1/eori/validate?eori_number=NL111111111",
+        "headers": {
+          "x-request-id": "sdk-eori-eu"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "sdk-eori-eu"
+        },
+        "body": {
+          "data": {
+            "valid": true,
+            "eori_number": "NL111111111",
+            "country_code": "NL",
+            "company": {
+              "name": "Test B.V.",
+              "address": "Amsterdam, Netherlands"
+            },
+            "requested_at": "2026-01-15T12:00:00.000Z"
+          },
+          "meta": {
+            "request_id": "sdk-eori-eu",
+            "request_duration_ms": 0,
+            "mode": "test",
+            "source": "test",
+            "source_status": "live",
+            "cached": false,
+            "stale": false
+          }
+        }
+      }
+    },
+    {
+      "id": "eori-uk",
+      "operation": "validateEoriNumber",
+      "account": "pro",
+      "request": {
+        "method": "GET",
+        "path": "/v1/eori/validate?eori_number=GB111111111111&cache=false",
+        "headers": {
+          "x-request-id": "sdk-eori-uk"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "sdk-eori-uk"
+        },
+        "body": {
+          "data": {
+            "valid": true,
+            "eori_number": "GB111111111111",
+            "country_code": "GB",
+            "company": {
+              "name": "Test Ltd",
+              "address": "London, United Kingdom"
+            },
+            "requested_at": "2026-01-15T12:00:00.000Z"
+          },
+          "meta": {
+            "request_id": "sdk-eori-uk",
+            "request_duration_ms": 0,
+            "mode": "test",
+            "source": "test",
+            "source_status": "live",
+            "cached": false,
+            "stale": false
+          }
+        }
+      }
+    },
+    {
+      "id": "eori-missing-details",
+      "operation": "validateEoriNumber",
+      "account": "pro",
+      "request": {
+        "method": "GET",
+        "path": "/v1/eori/validate?eori_number=NL222222222",
+        "headers": {
+          "x-request-id": "sdk-eori-missing-details"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "sdk-eori-missing-details"
+        },
+        "body": {
+          "data": {
+            "valid": true,
+            "eori_number": "NL222222222",
+            "country_code": "NL",
+            "company": null,
+            "requested_at": "2026-01-15T12:00:00.000Z"
+          },
+          "meta": {
+            "request_id": "sdk-eori-missing-details",
+            "request_duration_ms": 0,
+            "mode": "test",
+            "source": "test",
+            "source_status": "live",
+            "cached": false,
+            "stale": false
+          }
+        }
+      }
+    },
+    {
+      "id": "eori-invalid",
+      "operation": "validateEoriNumber",
+      "account": "pro",
+      "request": {
+        "method": "GET",
+        "path": "/v1/eori/validate?eori_number=NL000000000",
+        "headers": {
+          "x-request-id": "sdk-eori-invalid"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "sdk-eori-invalid"
+        },
+        "body": {
+          "data": {
+            "valid": false,
+            "eori_number": "NL000000000",
+            "country_code": "NL",
+            "company": null,
+            "requested_at": "2026-01-15T12:00:00.000Z"
+          },
+          "meta": {
+            "request_id": "sdk-eori-invalid",
+            "request_duration_ms": 0,
+            "mode": "test",
+            "source": "test",
+            "source_status": "live",
+            "cached": false,
+            "stale": false
+          }
+        }
+      }
+    },
+    {
+      "id": "eori-malformed",
+      "operation": "validateEoriNumber",
+      "account": "pro",
+      "request": {
+        "method": "GET",
+        "path": "/v1/eori/validate?eori_number=GB123",
+        "headers": {
+          "x-request-id": "sdk-eori-malformed"
+        }
+      },
+      "response": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "sdk-eori-malformed"
+        },
+        "body": {
+          "error": {
+            "code": "invalid_eori_format",
+            "message": "Invalid EORI number format: GB123. GB EORI numbers are GB followed by 12 to 15 digits",
+            "docs_url": "https://docs.avatcado.com/errors/invalid_eori_format",
+            "eori_number": "GB123"
+          },
+          "meta": {
+            "request_id": "sdk-eori-malformed"
+          }
+        }
+      }
+    },
+    {
+      "id": "eori-unavailable",
+      "operation": "validateEoriNumber",
+      "account": "pro",
+      "request": {
+        "method": "GET",
+        "path": "/v1/eori/validate?eori_number=NL999999999",
+        "headers": {
+          "x-request-id": "sdk-eori-unavailable"
+        }
+      },
+      "response": {
+        "status": 503,
+        "headers": {
+          "content-type": "application/json",
+          "retry-after": "60",
+          "x-request-id": "sdk-eori-unavailable"
+        },
+        "body": {
+          "error": {
+            "code": "upstream_unavailable",
+            "message": "The EU EORI validation service is unavailable",
+            "docs_url": "https://docs.avatcado.com/errors/upstream_unavailable",
+            "eori_number": "NL999999999"
+          },
+          "meta": {
+            "request_id": "sdk-eori-unavailable"
+          }
+        }
+      }
+    },
+    {
+      "id": "rates",
+      "operation": "listVatRates",
+      "account": "pro",
+      "request": {
+        "method": "GET",
+        "path": "/v1/rates",
+        "headers": {
+          "x-request-id": "sdk-rates"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "sdk-rates"
+        },
+        "body": {
+          "data": [
+            {
+              "country_code": "AT",
+              "country_name": "Austria",
+              "currency": "EUR",
+              "standard_rate": 20,
+              "other_rates": [
+                {
+                  "rate": 13,
+                  "type": "reduced"
+                },
+                {
+                  "rate": 10,
+                  "type": "reduced"
+                },
+                {
+                  "rate": 4.9,
+                  "type": "super_reduced"
+                }
+              ],
+              "updated_at": "2026-01-15T12:00:00.000Z"
+            },
+            {
+              "country_code": "AU",
+              "country_name": "Australia",
+              "currency": "AUD",
+              "standard_rate": 10,
+              "other_rates": [
+                {
+                  "rate": 0,
+                  "type": "zero"
+                }
+              ],
+              "updated_at": "2026-01-15T12:00:00.000Z"
+            },
+            {
+              "country_code": "BE",
+              "country_name": "Belgium",
+              "currency": "EUR",
+              "standard_rate": 21,
+              "other_rates": [
+                {
+                  "rate": 12,
+                  "type": "reduced"
+                },
+                {
+                  "rate": 6,
+                  "type": "reduced"
+                }
+              ],
+              "updated_at": "2026-01-15T12:00:00.000Z"
+            },
+            {
+              "country_code": "BG",
+              "country_name": "Bulgaria",
+              "currency": "EUR",
+              "standard_rate": 20,
+              "other_rates": [
+                {
+                  "rate": 9,
+                  "type": "reduced"
+                }
+              ],
+              "updated_at": "2026-01-15T12:00:00.000Z"
+            },
+            {
+              "country_code": "CH",
+              "country_name": "Switzerland",
+              "currency": "CHF",
+              "standard_rate": 8.1,
+              "other_rates": [
+                {
+                  "rate": 3.8,
+                  "type": "reduced"
+                },
+                {
+                  "rate": 2.6,
+                  "type": "reduced"
+                }
+              ],
+              "updated_at": "2026-01-15T12:00:00.000Z"
+            },
+            {
+              "country_code": "CY",
+              "country_name": "Cyprus",
+              "currency": "EUR",
+              "standard_rate": 19,
+              "other_rates": [
+                {
+                  "rate": 9,
+                  "type": "reduced"
+                },
+                {
+                  "rate": 5,
+                  "type": "reduced"
+                },
+                {
+                  "rate": 0,
+                  "type": "zero"
+                }
+              ],
+              "updated_at": "2026-01-15T12:00:00.000Z"
+            },
+            {
+              "country_code": "CZ",
+              "country_name": "Czech Republic",
+              "currency": "CZK",
+              "standard_rate": 21,
+              "other_rates": [
+                {
+                  "rate": 12,
+                  "type": "reduced"
+                },
+                {
+                  "rate": 0,
+                  "type": "zero"
+                }
+              ],
+              "updated_at": "2026-01-15T12:00:00.000Z"
+            },
+            {
+              "country_code": "DE",
+              "country_name": "Germany",
+              "currency": "EUR",
+              "standard_rate": 19,
+              "other_rates": [
+                {
+                  "rate": 7,
+                  "type": "reduced"
+                }
+              ],
+              "updated_at": "2026-01-15T12:00:00.000Z"
+            },
+            {
+              "country_code": "DK",
+              "country_name": "Denmark",
+              "currency": "DKK",
+              "standard_rate": 25,
+              "other_rates": [
+                {
+                  "rate": 0,
+                  "type": "zero"
+                }
+              ],
+              "updated_at": "2026-01-15T12:00:00.000Z"
+            },
+            {
+              "country_code": "EE",
+              "country_name": "Estonia",
+              "currency": "EUR",
+              "standard_rate": 24,
+              "other_rates": [
+                {
+                  "rate": 13,
+                  "type": "reduced"
+                },
+                {
+                  "rate": 9,
+                  "type": "reduced"
+                }
+              ],
+              "updated_at": "2026-01-15T12:00:00.000Z"
+            },
+            {
+              "country_code": "EL",
+              "country_name": "Greece",
+              "currency": "EUR",
+              "standard_rate": 24,
+              "other_rates": [
+                {
+                  "rate": 13,
+                  "type": "reduced"
+                },
+                {
+                  "rate": 6,
+                  "type": "reduced"
+                }
+              ],
+              "updated_at": "2026-01-15T12:00:00.000Z"
+            },
+            {
+              "country_code": "ES",
+              "country_name": "Spain",
+              "currency": "EUR",
+              "standard_rate": 21,
+              "other_rates": [
+                {
+                  "rate": 10,
+                  "type": "reduced"
+                },
+                {
+                  "rate": 4,
+                  "type": "super_reduced"
+                }
+              ],
+              "updated_at": "2026-01-15T12:00:00.000Z"
+            },
+            {
+              "country_code": "FI",
+              "country_name": "Finland",
+              "currency": "EUR",
+              "standard_rate": 25.5,
+              "other_rates": [
+                {
+                  "rate": 13.5,
+                  "type": "reduced"
+                },
+                {
+                  "rate": 10,
+                  "type": "reduced"
+                }
+              ],
+              "updated_at": "2026-01-15T12:00:00.000Z"
+            },
+            {
+              "country_code": "FR",
+              "country_name": "France",
+              "currency": "EUR",
+              "standard_rate": 20,
+              "other_rates": [
+                {
+                  "rate": 10,
+                  "type": "reduced"
+                },
+                {
+                  "rate": 5.5,
+                  "type": "reduced"
+                },
+                {
+                  "rate": 2.1,
+                  "type": "super_reduced"
+                }
+              ],
+              "updated_at": "2026-01-15T12:00:00.000Z"
+            },
+            {
+              "country_code": "GB",
+              "country_name": "United Kingdom",
+              "currency": "GBP",
+              "standard_rate": 20,
+              "other_rates": [
+                {
+                  "rate": 5,
+                  "type": "reduced"
+                },
+                {
+                  "rate": 0,
+                  "type": "zero"
+                }
+              ],
+              "updated_at": "2026-01-15T12:00:00.000Z"
+            },
+            {
+              "country_code": "HR",
+              "country_name": "Croatia",
+              "currency": "EUR",
+              "standard_rate": 25,
+              "other_rates": [
+                {
+                  "rate": 13,
+                  "type": "reduced"
+                },
+                {
+                  "rate": 5,
+                  "type": "reduced"
+                }
+              ],
+              "updated_at": "2026-01-15T12:00:00.000Z"
+            },
+            {
+              "country_code": "HU",
+              "country_name": "Hungary",
+              "currency": "HUF",
+              "standard_rate": 27,
+              "other_rates": [
+                {
+                  "rate": 18,
+                  "type": "reduced"
+                },
+                {
+                  "rate": 5,
+                  "type": "reduced"
+                },
+                {
+                  "rate": 0,
+                  "type": "zero"
+                }
+              ],
+              "updated_at": "2026-01-15T12:00:00.000Z"
+            },
+            {
+              "country_code": "IE",
+              "country_name": "Ireland",
+              "currency": "EUR",
+              "standard_rate": 23,
+              "other_rates": [
+                {
+                  "rate": 13.5,
+                  "type": "reduced"
+                },
+                {
+                  "rate": 9,
+                  "type": "reduced"
+                },
+                {
+                  "rate": 4.8,
+                  "type": "reduced"
+                }
+              ],
+              "updated_at": "2026-01-15T12:00:00.000Z"
+            },
+            {
+              "country_code": "IT",
+              "country_name": "Italy",
+              "currency": "EUR",
+              "standard_rate": 22,
+              "other_rates": [
+                {
+                  "rate": 10,
+                  "type": "reduced"
+                },
+                {
+                  "rate": 5,
+                  "type": "reduced"
+                },
+                {
+                  "rate": 4,
+                  "type": "super_reduced"
+                }
+              ],
+              "updated_at": "2026-01-15T12:00:00.000Z"
+            },
+            {
+              "country_code": "LI",
+              "country_name": "Liechtenstein",
+              "currency": "CHF",
+              "standard_rate": 8.1,
+              "other_rates": [
+                {
+                  "rate": 3.8,
+                  "type": "reduced"
+                },
+                {
+                  "rate": 2.6,
+                  "type": "reduced"
+                }
+              ],
+              "updated_at": "2026-01-15T12:00:00.000Z"
+            },
+            {
+              "country_code": "LT",
+              "country_name": "Lithuania",
+              "currency": "EUR",
+              "standard_rate": 21,
+              "other_rates": [
+                {
+                  "rate": 12,
+                  "type": "reduced"
+                },
+                {
+                  "rate": 9,
+                  "type": "reduced"
+                },
+                {
+                  "rate": 5,
+                  "type": "reduced"
+                }
+              ],
+              "updated_at": "2026-01-15T12:00:00.000Z"
+            },
+            {
+              "country_code": "LU",
+              "country_name": "Luxembourg",
+              "currency": "EUR",
+              "standard_rate": 17,
+              "other_rates": [
+                {
+                  "rate": 14,
+                  "type": "reduced"
+                },
+                {
+                  "rate": 8,
+                  "type": "reduced"
+                },
+                {
+                  "rate": 3,
+                  "type": "super_reduced"
+                }
+              ],
+              "updated_at": "2026-01-15T12:00:00.000Z"
+            },
+            {
+              "country_code": "LV",
+              "country_name": "Latvia",
+              "currency": "EUR",
+              "standard_rate": 21,
+              "other_rates": [
+                {
+                  "rate": 12,
+                  "type": "reduced"
+                },
+                {
+                  "rate": 5,
+                  "type": "reduced"
+                }
+              ],
+              "updated_at": "2026-01-15T12:00:00.000Z"
+            },
+            {
+              "country_code": "MT",
+              "country_name": "Malta",
+              "currency": "EUR",
+              "standard_rate": 18,
+              "other_rates": [
+                {
+                  "rate": 12,
+                  "type": "reduced"
+                },
+                {
+                  "rate": 7,
+                  "type": "reduced"
+                },
+                {
+                  "rate": 5,
+                  "type": "reduced"
+                },
+                {
+                  "rate": 0,
+                  "type": "zero"
+                }
+              ],
+              "updated_at": "2026-01-15T12:00:00.000Z"
+            },
+            {
+              "country_code": "NL",
+              "country_name": "Netherlands",
+              "currency": "EUR",
+              "standard_rate": 21,
+              "other_rates": [
+                {
+                  "rate": 9,
+                  "type": "reduced"
+                }
+              ],
+              "updated_at": "2026-01-15T12:00:00.000Z"
+            },
+            {
+              "country_code": "NO",
+              "country_name": "Norway",
+              "currency": "NOK",
+              "standard_rate": 25,
+              "other_rates": [
+                {
+                  "rate": 15,
+                  "type": "reduced"
+                },
+                {
+                  "rate": 12,
+                  "type": "reduced"
+                },
+                {
+                  "rate": 0,
+                  "type": "zero"
+                }
+              ],
+              "updated_at": "2026-01-15T12:00:00.000Z"
+            },
+            {
+              "country_code": "PL",
+              "country_name": "Poland",
+              "currency": "PLN",
+              "standard_rate": 23,
+              "other_rates": [
+                {
+                  "rate": 8,
+                  "type": "reduced"
+                },
+                {
+                  "rate": 5,
+                  "type": "reduced"
+                }
+              ],
+              "updated_at": "2026-01-15T12:00:00.000Z"
+            },
+            {
+              "country_code": "PT",
+              "country_name": "Portugal",
+              "currency": "EUR",
+              "standard_rate": 23,
+              "other_rates": [
+                {
+                  "rate": 13,
+                  "type": "reduced"
+                },
+                {
+                  "rate": 6,
+                  "type": "reduced"
+                }
+              ],
+              "updated_at": "2026-01-15T12:00:00.000Z"
+            },
+            {
+              "country_code": "RO",
+              "country_name": "Romania",
+              "currency": "RON",
+              "standard_rate": 21,
+              "other_rates": [
+                {
+                  "rate": 11,
+                  "type": "reduced"
+                }
+              ],
+              "updated_at": "2026-01-15T12:00:00.000Z"
+            },
+            {
+              "country_code": "SE",
+              "country_name": "Sweden",
+              "currency": "SEK",
+              "standard_rate": 25,
+              "other_rates": [
+                {
+                  "rate": 12,
+                  "type": "reduced"
+                },
+                {
+                  "rate": 6,
+                  "type": "reduced"
+                }
+              ],
+              "updated_at": "2026-01-15T12:00:00.000Z"
+            },
+            {
+              "country_code": "SI",
+              "country_name": "Slovenia",
+              "currency": "EUR",
+              "standard_rate": 22,
+              "other_rates": [
+                {
+                  "rate": 9.5,
+                  "type": "reduced"
+                },
+                {
+                  "rate": 5,
+                  "type": "reduced"
+                }
+              ],
+              "updated_at": "2026-01-15T12:00:00.000Z"
+            },
+            {
+              "country_code": "SK",
+              "country_name": "Slovakia",
+              "currency": "EUR",
+              "standard_rate": 23,
+              "other_rates": [
+                {
+                  "rate": 19,
+                  "type": "reduced"
+                },
+                {
+                  "rate": 5,
+                  "type": "reduced"
+                }
+              ],
+              "updated_at": "2026-01-15T12:00:00.000Z"
+            }
+          ],
+          "meta": {
+            "request_id": "sdk-rates",
+            "count": 32
+          }
+        }
+      }
+    },
+    {
+      "id": "rate",
+      "operation": "getVatRateByCountry",
+      "account": "pro",
+      "request": {
+        "method": "GET",
+        "path": "/v1/rates/NL",
+        "headers": {
+          "x-request-id": "sdk-rate"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "sdk-rate"
+        },
+        "body": {
+          "data": {
+            "country_code": "NL",
+            "country_name": "Netherlands",
+            "currency": "EUR",
+            "standard_rate": 21,
+            "other_rates": [
+              {
+                "rate": 9,
+                "type": "reduced"
+              }
+            ],
+            "updated_at": "2026-01-15T12:00:00.000Z"
+          },
+          "meta": {
+            "request_id": "sdk-rate"
+          }
+        }
+      }
+    },
+    {
+      "id": "unknown-rate",
+      "operation": "getVatRateByCountry",
+      "account": "pro",
+      "request": {
+        "method": "GET",
+        "path": "/v1/rates/ZZ",
+        "headers": {
+          "x-request-id": "sdk-unknown-rate"
+        }
+      },
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "sdk-unknown-rate"
+        },
+        "body": {
+          "error": {
+            "code": "not_found",
+            "message": "No VAT rates found for country code: ZZ",
+            "docs_url": "https://docs.avatcado.com/errors/not_found"
+          },
+          "meta": {
+            "request_id": "sdk-unknown-rate"
+          }
+        }
+      }
+    },
+    {
+      "id": "batch-mixed",
+      "operation": "batchValidateVatNumbers",
+      "account": "pro",
+      "request": {
+        "method": "POST",
+        "path": "/v1/validate/batch",
+        "headers": {
+          "x-request-id": "sdk-batch-mixed",
+          "content-type": "application/json"
+        },
+        "body": {
+          "vat_numbers": [
+            "DE111111111",
+            "DE000000000",
+            "DE999999999",
+            "DE111111111"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "sdk-batch-mixed"
+        },
+        "body": {
+          "data": {
+            "results": [
+              {
+                "data": {
+                  "valid": true,
+                  "vat_number": "DE111111111",
+                  "country_code": "DE",
+                  "company": {
+                    "name": "Test GmbH",
+                    "address": "Berlin, Germany"
+                  },
+                  "requested_at": "2026-01-15T12:00:00.000Z"
+                },
+                "meta": {
+                  "source": "test",
+                  "source_status": "live",
+                  "cached": false,
+                  "stale": false
+                }
+              },
+              {
+                "data": {
+                  "valid": false,
+                  "vat_number": "DE000000000",
+                  "country_code": "DE",
+                  "company": null,
+                  "requested_at": "2026-01-15T12:00:00.000Z"
+                },
+                "meta": {
+                  "source": "test",
+                  "source_status": "live",
+                  "cached": false,
+                  "stale": false
+                }
+              },
+              {
+                "error": {
+                  "code": "upstream_unavailable",
+                  "message": "Upstream service returned an error",
+                  "vat_number": "DE999999999"
+                },
+                "meta": {
+                  "vat_number": "DE999999999"
+                }
+              },
+              {
+                "data": {
+                  "valid": true,
+                  "vat_number": "DE111111111",
+                  "country_code": "DE",
+                  "company": {
+                    "name": "Test GmbH",
+                    "address": "Berlin, Germany"
+                  },
+                  "requested_at": "2026-01-15T12:00:00.000Z"
+                },
+                "meta": {
+                  "source": "test",
+                  "source_status": "live",
+                  "cached": false,
+                  "stale": false
+                }
+              }
+            ],
+            "summary": {
+              "total": 4,
+              "succeeded": 3,
+              "failed": 1
+            }
+          },
+          "meta": {
+            "request_id": "sdk-batch-mixed",
+            "request_duration_ms": 0,
+            "mode": "test"
+          }
+        }
+      }
+    },
+    {
+      "id": "batch-flags",
+      "operation": "batchValidateVatNumbers",
+      "account": "business",
+      "request": {
+        "method": "POST",
+        "path": "/v1/validate/batch",
+        "headers": {
+          "x-request-id": "sdk-batch-flags",
+          "content-type": "application/json"
+        },
+        "body": {
+          "vat_numbers": [
+            "RO555555555",
+            "DE555555555"
+          ],
+          "requester_vat_number": "NL111111111B01",
+          "cache": true,
+          "fallback": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "sdk-batch-flags"
+        },
+        "body": {
+          "data": {
+            "results": [
+              {
+                "error": {
+                  "code": "upstream_member_state_unavailable",
+                  "message": "VIES member state RO is currently unavailable",
+                  "vat_number": "RO555555555"
+                },
+                "meta": {
+                  "vat_number": "RO555555555"
+                }
+              },
+              {
+                "data": {
+                  "valid": true,
+                  "vat_number": "DE555555555",
+                  "country_code": "DE",
+                  "company": {
+                    "name": "Test GmbH (stale)",
+                    "address": "Berlin, Germany"
+                  },
+                  "consultation_number": "WAPITEST000001",
+                  "requested_at": "2026-01-15T12:00:00.000Z"
+                },
+                "meta": {
+                  "source": "test",
+                  "source_status": "unavailable",
+                  "cached": true,
+                  "stale": true,
+                  "cached_at": "2026-01-15T12:00:00.000Z"
+                }
+              }
+            ],
+            "summary": {
+              "total": 2,
+              "succeeded": 1,
+              "failed": 1
+            }
+          },
+          "meta": {
+            "request_id": "sdk-batch-flags",
+            "request_duration_ms": 0,
+            "mode": "test"
+          }
+        }
+      }
+    },
+    {
+      "id": "batch-free",
+      "operation": "batchValidateVatNumbers",
+      "account": "free",
+      "request": {
+        "method": "POST",
+        "path": "/v1/validate/batch",
+        "headers": {
+          "x-request-id": "sdk-batch-free",
+          "content-type": "application/json"
+        },
+        "body": {
+          "vat_numbers": [
+            "DE111111111",
+            "DE000000000",
+            "DE999999999",
+            "DE111111111"
+          ]
+        }
+      },
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "sdk-batch-free"
+        },
+        "body": {
+          "error": {
+            "code": "tier_insufficient",
+            "message": "Batch validation requires a Pro or Business plan",
+            "docs_url": "https://docs.avatcado.com/errors/tier_insufficient"
+          },
+          "meta": {
+            "request_id": "sdk-batch-free"
+          }
+        }
+      }
+    },
+    {
+      "id": "async-test",
+      "operation": "asyncValidateVatNumber",
+      "account": "pro",
+      "request": {
+        "method": "POST",
+        "path": "/v1/validate/async",
+        "headers": {
+          "x-request-id": "sdk-async-test",
+          "content-type": "application/json"
+        },
+        "body": {
+          "vat_number": "DE111111111"
+        }
+      },
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "sdk-async-test"
+        },
+        "body": {
+          "error": {
+            "code": "forbidden",
+            "message": "Test keys cannot be used with async validation. Use a live key.",
+            "docs_url": "https://docs.avatcado.com/errors/forbidden",
+            "vat_number": "DE111111111"
+          },
+          "meta": {
+            "request_id": "sdk-async-test"
+          }
+        }
+      }
+    },
+    {
+      "id": "async-batch-test",
+      "operation": "asyncBatchValidateVatNumbers",
+      "account": "business",
+      "request": {
+        "method": "POST",
+        "path": "/v1/validate/async/batch",
+        "headers": {
+          "x-request-id": "sdk-async-batch-test",
+          "content-type": "application/json"
+        },
+        "body": {
+          "vat_numbers": [
+            "DE111111111",
+            "DE000000000",
+            "DE999999999",
+            "DE111111111"
+          ]
+        }
+      },
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "sdk-async-batch-test"
+        },
+        "body": {
+          "error": {
+            "code": "forbidden",
+            "message": "Test keys cannot be used with async validation. Use a live key.",
+            "docs_url": "https://docs.avatcado.com/errors/forbidden"
+          },
+          "meta": {
+            "request_id": "sdk-async-batch-test"
+          }
+        }
+      }
+    },
+    {
+      "id": "async-unconfigured",
+      "operation": "asyncValidateVatNumber",
+      "account": "worker",
+      "request": {
+        "method": "POST",
+        "path": "/v1/validate/async",
+        "headers": {
+          "x-request-id": "sdk-async-unconfigured",
+          "content-type": "application/json"
+        },
+        "body": {
+          "vat_number": "DE111111111"
+        }
+      },
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "sdk-async-unconfigured"
+        },
+        "body": {
+          "error": {
+            "code": "webhook_not_configured",
+            "message": "Configure a webhook URL before using async validation. See https://docs.avatcado.com/webhooks",
+            "docs_url": "https://docs.avatcado.com/errors/webhook_not_configured",
+            "vat_number": "DE111111111"
+          },
+          "meta": {
+            "request_id": "sdk-async-unconfigured"
+          }
+        }
+      }
+    },
+    {
+      "id": "hooks-free",
+      "operation": "getWebhookConfig",
+      "account": "free",
+      "request": {
+        "method": "GET",
+        "path": "/v1/webhooks/config",
+        "headers": {
+          "x-request-id": "sdk-hooks-free"
+        }
+      },
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "sdk-hooks-free"
+        },
+        "body": {
+          "error": {
+            "code": "tier_insufficient",
+            "message": "Webhook configuration requires a Pro or Business plan",
+            "docs_url": "https://docs.avatcado.com/errors/tier_insufficient"
+          },
+          "meta": {
+            "request_id": "sdk-hooks-free"
+          }
+        }
+      }
+    },
+    {
+      "id": "hooks-missing",
+      "operation": "getWebhookConfig",
+      "account": "worker",
+      "request": {
+        "method": "GET",
+        "path": "/v1/webhooks/config",
+        "headers": {
+          "x-request-id": "sdk-hooks-missing"
+        }
+      },
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "sdk-hooks-missing"
+        },
+        "body": {
+          "error": {
+            "code": "not_found",
+            "message": "No webhook configuration found for this account",
+            "docs_url": "https://docs.avatcado.com/errors/not_found"
+          },
+          "meta": {
+            "request_id": "sdk-hooks-missing"
+          }
+        }
+      }
+    },
+    {
+      "id": "hooks-disabled",
+      "operation": "putWebhookConfig",
+      "account": "worker",
+      "request": {
+        "method": "PUT",
+        "path": "/v1/webhooks/config",
+        "headers": {
+          "x-request-id": "sdk-hooks-disabled",
+          "content-type": "application/json"
+        },
+        "body": {
+          "url": "https://webhooks.example.test/receive",
+          "enabled": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "sdk-hooks-disabled"
+        },
+        "body": {
+          "data": {
+            "url": "https://webhooks.example.test/receive",
+            "signing_secret": "synthetic-webhook-key-v1",
+            "enabled": false,
+            "created_at": "2026-01-15T12:00:00.000Z"
+          },
+          "meta": {
+            "request_id": "sdk-hooks-disabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "hooks-no-test",
+      "operation": "testWebhook",
+      "account": "worker",
+      "request": {
+        "method": "POST",
+        "path": "/v1/webhooks/test",
+        "headers": {
+          "x-request-id": "sdk-hooks-no-test"
+        }
+      },
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "sdk-hooks-no-test"
+        },
+        "body": {
+          "error": {
+            "code": "webhook_not_configured",
+            "message": "Configure a webhook URL before sending a test event. See https://docs.avatcado.com/webhooks",
+            "docs_url": "https://docs.avatcado.com/errors/webhook_not_configured"
+          },
+          "meta": {
+            "request_id": "sdk-hooks-no-test"
+          }
+        }
+      }
+    },
+    {
+      "id": "hooks-default",
+      "operation": "putWebhookConfig",
+      "account": "worker",
+      "request": {
+        "method": "PUT",
+        "path": "/v1/webhooks/config",
+        "headers": {
+          "x-request-id": "sdk-hooks-default",
+          "content-type": "application/json"
+        },
+        "body": {
+          "url": "https://webhooks.example.test/receive"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "sdk-hooks-default"
+        },
+        "body": {
+          "data": {
+            "url": "https://webhooks.example.test/receive",
+            "signing_secret": "synthetic-webhook-key-v1",
+            "enabled": true,
+            "created_at": "2026-01-15T12:00:00.000Z"
+          },
+          "meta": {
+            "request_id": "sdk-hooks-default"
+          }
+        }
+      }
+    },
+    {
+      "id": "hooks-read",
+      "operation": "getWebhookConfig",
+      "account": "worker",
+      "request": {
+        "method": "GET",
+        "path": "/v1/webhooks/config",
+        "headers": {
+          "x-request-id": "sdk-hooks-read"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "sdk-hooks-read"
+        },
+        "body": {
+          "data": {
+            "url": "https://webhooks.example.test/receive",
+            "signing_secret": "synthetic-webhook-key-v1",
+            "enabled": true,
+            "created_at": "2026-01-15T12:00:00.000Z"
+          },
+          "meta": {
+            "request_id": "sdk-hooks-read"
+          }
+        }
+      }
+    },
+    {
+      "id": "hooks-test",
+      "operation": "testWebhook",
+      "account": "worker",
+      "request": {
+        "method": "POST",
+        "path": "/v1/webhooks/test",
+        "headers": {
+          "x-request-id": "sdk-hooks-test"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "sdk-hooks-test"
+        },
+        "body": {
+          "data": {
+            "success": true,
+            "status_code": 200,
+            "duration_ms": 0
+          },
+          "meta": {
+            "request_id": "sdk-hooks-test"
+          }
+        }
+      },
+      "callbacks": [
+        {
+          "headers": {
+            "content-type": "application/json",
+            "x-avatcado-delivery-id": "00000000-0000-4000-8000-000000000001",
+            "x-avatcado-event": "test",
+            "x-avatcado-signature": "sha256=25955277675a31f3d359c15a46157919663796bc6ecb9acfd5355fc7414bd920",
+            "x-avatcado-timestamp": "1768478400",
+            "x-vatly-delivery-id": "00000000-0000-4000-8000-000000000001",
+            "x-vatly-event": "test",
+            "x-vatly-signature": "sha256=25955277675a31f3d359c15a46157919663796bc6ecb9acfd5355fc7414bd920",
+            "x-vatly-timestamp": "1768478400"
+          },
+          "body": "{\"event\":\"test\",\"data\":{\"message\":\"Webhook configuration is working correctly.\"},\"created_at\":\"2026-01-15T12:00:00.000Z\"}"
+        }
+      ]
+    },
+    {
+      "id": "deliveries",
+      "operation": "listWebhookDeliveries",
+      "account": "worker",
+      "request": {
+        "method": "GET",
+        "path": "/v1/webhooks/deliveries?limit=1&status=success",
+        "headers": {
+          "x-request-id": "sdk-deliveries"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "sdk-deliveries"
+        },
+        "body": {
+          "data": {
+            "deliveries": [
+              {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "event_type": "test",
+                "url": "https://webhooks.example.test/receive",
+                "success": true,
+                "response_status": 200,
+                "duration_ms": 0,
+                "attempt_number": 1,
+                "created_at": "2026-01-15T12:00:00.000Z"
+              }
+            ],
+            "has_more": false
+          },
+          "meta": {
+            "request_id": "sdk-deliveries"
+          }
+        }
+      }
+    },
+    {
+      "id": "deliveries-cursor",
+      "operation": "listWebhookDeliveries",
+      "account": "worker",
+      "request": {
+        "method": "GET",
+        "path": "/v1/webhooks/deliveries?cursor=00000000-0000-4000-8000-000000000001&status=failed",
+        "headers": {
+          "x-request-id": "sdk-deliveries-cursor"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "sdk-deliveries-cursor"
+        },
+        "body": {
+          "data": {
+            "deliveries": [],
+            "has_more": false
+          },
+          "meta": {
+            "request_id": "sdk-deliveries-cursor"
+          }
+        }
+      }
+    },
+    {
+      "id": "delivery",
+      "operation": "getWebhookDelivery",
+      "account": "worker",
+      "request": {
+        "method": "GET",
+        "path": "/v1/webhooks/deliveries/00000000-0000-4000-8000-000000000001",
+        "headers": {
+          "x-request-id": "sdk-delivery"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "sdk-delivery"
+        },
+        "body": {
+          "data": {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "event_type": "test",
+            "url": "https://webhooks.example.test/receive",
+            "request_payload": {
+              "data": {
+                "message": "Webhook configuration is working correctly."
+              },
+              "event": "test",
+              "created_at": "2026-01-15T12:00:00.000Z"
+            },
+            "request_headers": {
+              "Content-Type": "application/json",
+              "X-Vatly-Event": "test",
+              "X-Avatcado-Event": "test",
+              "X-Vatly-Signature": "sha256=25955277675a31f3d359c15a46157919663796bc6ecb9acfd5355fc7414bd920",
+              "X-Vatly-Timestamp": "1768478400",
+              "X-Vatly-Delivery-Id": "00000000-0000-4000-8000-000000000001",
+              "X-Avatcado-Signature": "sha256=25955277675a31f3d359c15a46157919663796bc6ecb9acfd5355fc7414bd920",
+              "X-Avatcado-Timestamp": "1768478400",
+              "X-Avatcado-Delivery-Id": "00000000-0000-4000-8000-000000000001"
+            },
+            "response_status": 200,
+            "response_body": "accepted",
+            "success": true,
+            "duration_ms": 0,
+            "attempt_number": 1,
+            "created_at": "2026-01-15T12:00:00.000Z"
+          },
+          "meta": {
+            "request_id": "sdk-delivery"
+          }
+        }
+      }
+    },
+    {
+      "id": "delivery-other-account",
+      "operation": "getWebhookDelivery",
+      "account": "pro",
+      "request": {
+        "method": "GET",
+        "path": "/v1/webhooks/deliveries/00000000-0000-4000-8000-000000000001",
+        "headers": {
+          "x-request-id": "sdk-delivery-other-account"
+        }
+      },
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "sdk-delivery-other-account"
+        },
+        "body": {
+          "error": {
+            "code": "not_found",
+            "message": "Webhook delivery not found",
+            "docs_url": "https://docs.avatcado.com/errors/not_found"
+          },
+          "meta": {
+            "request_id": "sdk-delivery-other-account"
+          }
+        }
+      }
+    },
+    {
+      "id": "replay",
+      "operation": "replayWebhookDelivery",
+      "account": "worker",
+      "request": {
+        "method": "POST",
+        "path": "/v1/webhooks/deliveries/00000000-0000-4000-8000-000000000001/replay",
+        "headers": {
+          "x-request-id": "sdk-replay"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "sdk-replay"
+        },
+        "body": {
+          "data": {
+            "success": true,
+            "status_code": 200,
+            "duration_ms": 0
+          },
+          "meta": {
+            "request_id": "sdk-replay"
+          }
+        }
+      },
+      "callbacks": [
+        {
+          "headers": {
+            "content-type": "application/json",
+            "x-avatcado-delivery-id": "00000000-0000-4000-8000-000000000002",
+            "x-avatcado-event": "test",
+            "x-avatcado-signature": "sha256=d0f04970871dda0ef21d1c14c9f34137ec6abdd190e8b0c219e1b3aef88ccc91",
+            "x-avatcado-timestamp": "1768478400",
+            "x-vatly-delivery-id": "00000000-0000-4000-8000-000000000002",
+            "x-vatly-event": "test",
+            "x-vatly-signature": "sha256=d0f04970871dda0ef21d1c14c9f34137ec6abdd190e8b0c219e1b3aef88ccc91",
+            "x-vatly-timestamp": "1768478400"
+          },
+          "body": "{\"data\":{\"message\":\"Webhook configuration is working correctly.\"},\"event\":\"test\",\"created_at\":\"2026-01-15T12:00:00.000Z\"}"
+        }
+      ]
+    },
+    {
+      "id": "async",
+      "operation": "asyncValidateVatNumber",
+      "account": "worker",
+      "request": {
+        "method": "POST",
+        "path": "/v1/validate/async",
+        "headers": {
+          "x-request-id": "sdk-async",
+          "content-type": "application/json"
+        },
+        "body": {
+          "vat_number": "DE111111111"
+        }
+      },
+      "response": {
+        "status": 202,
+        "headers": {
+          "content-type": "application/json",
+          "x-ratelimit-limit": "10000",
+          "x-ratelimit-remaining": "9999",
+          "x-ratelimit-reset": "2026-02-01T00:00:00.000Z",
+          "x-request-id": "sdk-async"
+        },
+        "body": {
+          "data": {
+            "request_id": "00000000-0000-4000-8000-000000000004",
+            "status": "pending",
+            "vat_number": "DE111111111"
+          },
+          "meta": {
+            "request_id": "sdk-async"
+          }
+        }
+      },
+      "callbacks": [
+        {
+          "headers": {
+            "content-type": "application/json",
+            "x-avatcado-delivery-id": "00000000-0000-4000-8000-000000000003",
+            "x-avatcado-event": "validation.completed",
+            "x-avatcado-signature": "sha256=55607bb7dcdd20555b798d932a323a59a54bd4381904d9d0d5f30b71300c33d0",
+            "x-avatcado-timestamp": "1768478400",
+            "x-vatly-delivery-id": "00000000-0000-4000-8000-000000000003",
+            "x-vatly-event": "validation.completed",
+            "x-vatly-signature": "sha256=55607bb7dcdd20555b798d932a323a59a54bd4381904d9d0d5f30b71300c33d0",
+            "x-vatly-timestamp": "1768478400"
+          },
+          "body": "{\"event\":\"validation.completed\",\"data\":{\"valid\":true,\"vat_number\":\"DE111111111\",\"country_code\":\"DE\",\"company\":{\"name\":\"STUB COMPANY\",\"address\":\"STUB ADDRESS\"},\"requested_at\":\"2026-01-15T12:00:00.000Z\"},\"meta\":{\"request_id\":\"00000000-0000-4000-8000-000000000004\",\"source\":\"vies\",\"source_status\":\"live\",\"cached\":false,\"stale\":false},\"created_at\":\"2026-01-15T12:00:00.000Z\"}"
+        }
+      ]
+    },
+    {
+      "id": "async-failed",
+      "operation": "asyncValidateVatNumber",
+      "account": "worker",
+      "request": {
+        "method": "POST",
+        "path": "/v1/validate/async",
+        "headers": {
+          "x-request-id": "sdk-async-failed",
+          "content-type": "application/json"
+        },
+        "body": {
+          "vat_number": "DE999999999",
+          "cache": false,
+          "fallback": false
+        }
+      },
+      "response": {
+        "status": 202,
+        "headers": {
+          "content-type": "application/json",
+          "x-ratelimit-limit": "10000",
+          "x-ratelimit-remaining": "9998",
+          "x-ratelimit-reset": "2026-02-01T00:00:00.000Z",
+          "x-request-id": "sdk-async-failed"
+        },
+        "body": {
+          "data": {
+            "request_id": "00000000-0000-4000-8000-000000000006",
+            "status": "pending",
+            "vat_number": "DE999999999"
+          },
+          "meta": {
+            "request_id": "sdk-async-failed"
+          }
+        }
+      },
+      "callbacks": [
+        {
+          "headers": {
+            "content-type": "application/json",
+            "x-avatcado-delivery-id": "00000000-0000-4000-8000-000000000005",
+            "x-avatcado-event": "validation.failed",
+            "x-avatcado-signature": "sha256=472ed39b7205467d6e46c14899d803eeb264515686bf725efca262175c2ddcc2",
+            "x-avatcado-timestamp": "1768478400",
+            "x-vatly-delivery-id": "00000000-0000-4000-8000-000000000005",
+            "x-vatly-event": "validation.failed",
+            "x-vatly-signature": "sha256=472ed39b7205467d6e46c14899d803eeb264515686bf725efca262175c2ddcc2",
+            "x-vatly-timestamp": "1768478400"
+          },
+          "body": "{\"event\":\"validation.failed\",\"data\":{\"vat_number\":\"DE999999999\"},\"meta\":{\"request_id\":\"00000000-0000-4000-8000-000000000006\"},\"error\":{\"code\":\"upstream_member_state_unavailable\",\"message\":\"VIES member state DE is currently unavailable\",\"vat_number\":\"DE999999999\"},\"created_at\":\"2026-01-15T12:00:00.000Z\"}"
+        }
+      ]
+    },
+    {
+      "id": "async-batch",
+      "operation": "asyncBatchValidateVatNumbers",
+      "account": "worker",
+      "request": {
+        "method": "POST",
+        "path": "/v1/validate/async/batch",
+        "headers": {
+          "x-request-id": "sdk-async-batch",
+          "content-type": "application/json"
+        },
+        "body": {
+          "vat_numbers": [
+            "FR11111111111",
+            "DE123",
+            "DE999999999"
+          ],
+          "cache": false,
+          "fallback": true
+        }
+      },
+      "response": {
+        "status": 202,
+        "headers": {
+          "content-type": "application/json",
+          "x-ratelimit-limit": "10000",
+          "x-ratelimit-remaining": "9997",
+          "x-ratelimit-reset": "2026-02-01T00:00:00.000Z",
+          "x-request-id": "sdk-async-batch"
+        },
+        "body": {
+          "data": {
+            "batch_id": "00000000-0000-4000-8000-000000000008",
+            "status": "pending",
+            "total": 3,
+            "accepted": 2,
+            "rejected": [
+              {
+                "vat_number": "DE123",
+                "error": {
+                  "code": "invalid_vat_format",
+                  "message": "DE VAT numbers must be 9 digits (e.g. DE123456789)"
+                }
+              }
+            ]
+          },
+          "meta": {
+            "request_id": "sdk-async-batch"
+          }
+        }
+      },
+      "callbacks": [
+        {
+          "headers": {
+            "content-type": "application/json",
+            "x-avatcado-delivery-id": "00000000-0000-4000-8000-000000000007",
+            "x-avatcado-event": "batch.completed",
+            "x-avatcado-signature": "sha256=534d039743a3d7704746e258a1fcc3bb7123738d6a095fa5abb618635ae7597a",
+            "x-avatcado-timestamp": "1768478400",
+            "x-vatly-delivery-id": "00000000-0000-4000-8000-000000000007",
+            "x-vatly-event": "batch.completed",
+            "x-vatly-signature": "sha256=534d039743a3d7704746e258a1fcc3bb7123738d6a095fa5abb618635ae7597a",
+            "x-vatly-timestamp": "1768478400"
+          },
+          "body": "{\"event\":\"batch.completed\",\"data\":{\"batch_id\":\"00000000-0000-4000-8000-000000000008\",\"summary\":{\"total\":2,\"succeeded\":1,\"failed\":1},\"results\":[{\"data\":{\"valid\":true,\"company\":{\"name\":\"STUB COMPANY\",\"address\":\"STUB ADDRESS\"},\"vat_number\":\"FR11111111111\",\"country_code\":\"FR\",\"requested_at\":\"2026-01-15T12:00:00.000Z\"},\"meta\":{\"stale\":false,\"cached\":false,\"source\":\"vies\",\"source_status\":\"live\"}},{\"error\":{\"code\":\"upstream_member_state_unavailable\",\"message\":\"VIES member state DE is currently unavailable\",\"vat_number\":\"DE999999999\"},\"meta\":{\"vat_number\":\"DE999999999\"}}]},\"created_at\":\"2026-01-15T12:00:00.000Z\"}"
+        }
+      ]
+    },
+    {
+      "id": "async-rejected",
+      "operation": "asyncBatchValidateVatNumbers",
+      "account": "worker",
+      "request": {
+        "method": "POST",
+        "path": "/v1/validate/async/batch",
+        "headers": {
+          "x-request-id": "sdk-async-rejected",
+          "content-type": "application/json"
+        },
+        "body": {
+          "vat_numbers": [
+            "DE123"
+          ]
+        }
+      },
+      "response": {
+        "status": 202,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "sdk-async-rejected"
+        },
+        "body": {
+          "data": {
+            "batch_id": null,
+            "status": "completed",
+            "total": 1,
+            "accepted": 0,
+            "rejected": [
+              {
+                "vat_number": "DE123",
+                "error": {
+                  "code": "invalid_vat_format",
+                  "message": "DE VAT numbers must be 9 digits (e.g. DE123456789)"
+                }
+              }
+            ]
+          },
+          "meta": {
+            "request_id": "sdk-async-rejected"
+          }
+        }
+      }
+    },
+    {
+      "id": "hooks-delete",
+      "operation": "deleteWebhookConfig",
+      "account": "worker",
+      "request": {
+        "method": "DELETE",
+        "path": "/v1/webhooks/config",
+        "headers": {
+          "x-request-id": "sdk-hooks-delete"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "sdk-hooks-delete"
+        },
+        "body": {
+          "data": {
+            "deleted": true
+          },
+          "meta": {
+            "request_id": "sdk-hooks-delete"
+          }
+        }
+      }
+    },
+    {
+      "id": "hooks-deleted",
+      "operation": "getWebhookConfig",
+      "account": "worker",
+      "request": {
+        "method": "GET",
+        "path": "/v1/webhooks/config",
+        "headers": {
+          "x-request-id": "sdk-hooks-deleted"
+        }
+      },
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "sdk-hooks-deleted"
+        },
+        "body": {
+          "error": {
+            "code": "not_found",
+            "message": "No webhook configuration found for this account",
+            "docs_url": "https://docs.avatcado.com/errors/not_found"
+          },
+          "meta": {
+            "request_id": "sdk-hooks-deleted"
+          }
+        }
+      }
+    }
+  ]
+}

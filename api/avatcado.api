@@ -1,0 +1,435 @@
+enum.BatchItem | #[non_exhaustive] pub enum BatchItem { Checked { data: Box<VatValidation>, meta: ItemMeta, }, Failed { error: ItemError, meta: FailedMeta, }, }
+enum.BatchItem | impl Clone for BatchItem
+enum.BatchItem | impl Debug for BatchItem
+enum.BatchItem | impl Send for BatchItem
+enum.BatchItem | impl Serialize for BatchItem
+enum.BatchItem | impl Sync for BatchItem
+enum.BatchItem | impl<'de> Deserialize<'de> for BatchItem
+enum.DeliveryStatus | impl Clone for DeliveryStatus
+enum.DeliveryStatus | impl Debug for DeliveryStatus
+enum.DeliveryStatus | impl Eq for DeliveryStatus
+enum.DeliveryStatus | impl PartialEq for DeliveryStatus
+enum.DeliveryStatus | impl Send for DeliveryStatus
+enum.DeliveryStatus | impl Sync for DeliveryStatus
+enum.DeliveryStatus | pub enum DeliveryStatus { Success, Failed, }
+enum.ErrorKind | #[non_exhaustive] pub enum ErrorKind { InvalidArgument, InvalidInput, Unauthorized, Forbidden, NotFound, RateLimited, Unavailable, Network, Timeout, InvalidResponse, InvalidWebhook, Other, }
+enum.ErrorKind | impl Clone for ErrorKind
+enum.ErrorKind | impl Debug for ErrorKind
+enum.ErrorKind | impl Eq for ErrorKind
+enum.ErrorKind | impl PartialEq for ErrorKind
+enum.ErrorKind | impl Send for ErrorKind
+enum.ErrorKind | impl Sync for ErrorKind
+enum.SourceStatus | #[non_exhaustive] pub enum SourceStatus { Live, Cached, Unavailable, Degraded, Fallback, Unknown(String), }
+enum.SourceStatus | impl Clone for SourceStatus
+enum.SourceStatus | impl Debug for SourceStatus
+enum.SourceStatus | impl Eq for SourceStatus
+enum.SourceStatus | impl PartialEq for SourceStatus
+enum.SourceStatus | impl Send for SourceStatus
+enum.SourceStatus | impl Serialize for SourceStatus
+enum.SourceStatus | impl Sync for SourceStatus
+enum.SourceStatus | impl<'de> Deserialize<'de> for SourceStatus
+enum.TransportError | #[non_exhaustive] pub enum TransportError { Network, Timeout, InvalidResponse, }
+enum.TransportError | impl Clone for TransportError
+enum.TransportError | impl Debug for TransportError
+enum.TransportError | impl Eq for TransportError
+enum.TransportError | impl PartialEq for TransportError
+enum.TransportError | impl Send for TransportError
+enum.TransportError | impl Sync for TransportError
+enum.WebhookEvent | #[non_exhaustive] pub enum WebhookEvent { ValidationCompleted { data: Box<VatValidation>, meta: ValidationEventMeta, created_at: OffsetDateTime, }, ValidationFailed { data: ValidationFailure, error: ItemError, meta: RequestMeta, created_at: OffsetDateTime, }, BatchCompleted { data: BatchEvent, created_at: OffsetDateTime, }, Test { data: TestEvent, created_at: OffsetDateTime, }, Unknown(Value), }
+enum.WebhookEvent | impl Clone for WebhookEvent
+enum.WebhookEvent | impl Debug for WebhookEvent
+enum.WebhookEvent | impl Send for WebhookEvent
+enum.WebhookEvent | impl Serialize for WebhookEvent
+enum.WebhookEvent | impl Sync for WebhookEvent
+enum.WebhookEvent | impl WebhookEvent
+enum.WebhookEvent | impl WebhookEvent | pub fn job_id(&self) -> Option<&str>
+struct.Attempt | #[non_exhaustive] pub struct Attempt { pub operation: &'static str, pub number: u8, pub status: Option<u16>, pub code: Option<String>, pub request_id: String, pub elapsed: Duration, pub will_retry: bool, }
+struct.Attempt | impl Clone for Attempt
+struct.Attempt | impl Debug for Attempt
+struct.Attempt | impl Send for Attempt
+struct.Attempt | impl Sync for Attempt
+struct.BatchEvent | #[non_exhaustive] pub struct BatchEvent { pub batch_id: String, pub results: Vec<BatchItem>, pub summary: BatchSummary, }
+struct.BatchEvent | impl Clone for BatchEvent
+struct.BatchEvent | impl Debug for BatchEvent
+struct.BatchEvent | impl Send for BatchEvent
+struct.BatchEvent | impl Serialize for BatchEvent
+struct.BatchEvent | impl Sync for BatchEvent
+struct.BatchEvent | impl<'de> Deserialize<'de> for BatchEvent
+struct.BatchMeta | #[non_exhaustive] pub struct BatchMeta { pub request_id: String, pub request_duration: Duration, pub mode: Option<String>, }
+struct.BatchMeta | impl Clone for BatchMeta
+struct.BatchMeta | impl Debug for BatchMeta
+struct.BatchMeta | impl Send for BatchMeta
+struct.BatchMeta | impl Serialize for BatchMeta
+struct.BatchMeta | impl Sync for BatchMeta
+struct.BatchMeta | impl<'de> Deserialize<'de> for BatchMeta
+struct.BatchSubmission | #[non_exhaustive] pub struct BatchSubmission { pub batch_id: Option<String>, pub status: String, pub total: usize, pub accepted: usize, pub rejected: Vec<RejectedItem>, }
+struct.BatchSubmission | impl Clone for BatchSubmission
+struct.BatchSubmission | impl Debug for BatchSubmission
+struct.BatchSubmission | impl Send for BatchSubmission
+struct.BatchSubmission | impl Serialize for BatchSubmission
+struct.BatchSubmission | impl Sync for BatchSubmission
+struct.BatchSubmission | impl<'de> Deserialize<'de> for BatchSubmission
+struct.BatchSummary | #[non_exhaustive] pub struct BatchSummary { pub total: usize, pub succeeded: usize, pub failed: usize, }
+struct.BatchSummary | impl Clone for BatchSummary
+struct.BatchSummary | impl Debug for BatchSummary
+struct.BatchSummary | impl Send for BatchSummary
+struct.BatchSummary | impl Serialize for BatchSummary
+struct.BatchSummary | impl Sync for BatchSummary
+struct.BatchSummary | impl<'de> Deserialize<'de> for BatchSummary
+struct.Client | impl Client
+struct.Client | impl Client | pub fn builder(api_key: impl Into<String>) -> ClientBuilder
+struct.Client | impl Client | pub fn eori(&self) -> Eori<'_>
+struct.Client | impl Client | pub fn new(api_key: impl Into<String>) -> Result<Self>
+struct.Client | impl Client | pub fn rates(&self) -> Rates<'_>
+struct.Client | impl Client | pub fn vat(&self) -> Vat<'_>
+struct.Client | impl Client | pub fn webhooks(&self) -> Webhooks<'_>
+struct.Client | impl Clone for Client
+struct.Client | impl Debug for Client
+struct.Client | impl Send for Client
+struct.Client | impl Sync for Client
+struct.Client | pub struct Client(/* private fields */);
+struct.ClientBuilder | impl ClientBuilder
+struct.ClientBuilder | impl ClientBuilder | pub fn base_url(self, value: impl Into<String>) -> Self
+struct.ClientBuilder | impl ClientBuilder | pub fn build(self) -> Result<Client>
+struct.ClientBuilder | impl ClientBuilder | pub fn max_retries(self, value: u8) -> Self
+struct.ClientBuilder | impl ClientBuilder | pub fn max_retry_delay(self, value: Duration) -> Self
+struct.ClientBuilder | impl ClientBuilder | pub fn on_attempt( self, observer: impl Fn(&Attempt) + Send + Sync + 'static, ) -> Self
+struct.ClientBuilder | impl ClientBuilder | pub fn timeout(self, value: Duration) -> Self
+struct.ClientBuilder | impl ClientBuilder | pub fn total_timeout(self, value: Duration) -> Self
+struct.ClientBuilder | impl ClientBuilder | pub fn transport(self, value: impl Transport + 'static) -> Self
+struct.ClientBuilder | impl Debug for ClientBuilder
+struct.ClientBuilder | impl Send for ClientBuilder
+struct.ClientBuilder | impl Sync for ClientBuilder
+struct.ClientBuilder | pub struct ClientBuilder { /* private fields */ }
+struct.Company | #[non_exhaustive] pub struct Company { pub name: String, pub address: Option<String>, }
+struct.Company | impl Clone for Company
+struct.Company | impl Debug for Company
+struct.Company | impl Eq for Company
+struct.Company | impl PartialEq for Company
+struct.Company | impl Send for Company
+struct.Company | impl Serialize for Company
+struct.Company | impl Sync for Company
+struct.Company | impl<'de> Deserialize<'de> for Company
+struct.ConfigOptions | impl Debug for ConfigOptions
+struct.ConfigOptions | impl Send for ConfigOptions
+struct.ConfigOptions | impl Sync for ConfigOptions
+struct.ConfigOptions | pub struct ConfigOptions(/* private fields */);
+struct.DeletedWebhook | #[non_exhaustive] pub struct DeletedWebhook { pub deleted: bool, }
+struct.DeletedWebhook | impl Clone for DeletedWebhook
+struct.DeletedWebhook | impl Debug for DeletedWebhook
+struct.DeletedWebhook | impl Send for DeletedWebhook
+struct.DeletedWebhook | impl Serialize for DeletedWebhook
+struct.DeletedWebhook | impl Sync for DeletedWebhook
+struct.DeletedWebhook | impl<'de> Deserialize<'de> for DeletedWebhook
+struct.DeliveryOptions | impl Debug for DeliveryOptions
+struct.DeliveryOptions | impl Send for DeliveryOptions
+struct.DeliveryOptions | impl Sync for DeliveryOptions
+struct.DeliveryOptions | pub struct DeliveryOptions(/* private fields */);
+struct.DeliveryPage | #[non_exhaustive] pub struct DeliveryPage { pub deliveries: Vec<DeliverySummary>, pub has_more: bool, }
+struct.DeliveryPage | impl Clone for DeliveryPage
+struct.DeliveryPage | impl Debug for DeliveryPage
+struct.DeliveryPage | impl DeliveryPage
+struct.DeliveryPage | impl DeliveryPage | pub fn next_cursor(&self) -> Option<&str>
+struct.DeliveryPage | impl Send for DeliveryPage
+struct.DeliveryPage | impl Serialize for DeliveryPage
+struct.DeliveryPage | impl Sync for DeliveryPage
+struct.DeliveryPage | impl<'de> Deserialize<'de> for DeliveryPage
+struct.DeliverySummary | #[non_exhaustive] pub struct DeliverySummary { pub id: String, pub event_type: String, pub url: String, pub success: bool, pub response_status: Option<u16>, pub duration_ms: Option<u64>, pub attempt_number: u32, pub created_at: OffsetDateTime, }
+struct.DeliverySummary | impl Clone for DeliverySummary
+struct.DeliverySummary | impl Debug for DeliverySummary
+struct.DeliverySummary | impl Send for DeliverySummary
+struct.DeliverySummary | impl Serialize for DeliverySummary
+struct.DeliverySummary | impl Sync for DeliverySummary
+struct.DeliverySummary | impl<'de> Deserialize<'de> for DeliverySummary
+struct.Eori | impl Eori<'_>
+struct.Eori | impl Eori<'_> | pub fn validate( &self, number: impl Into<String>, ) -> Request<EoriValidation, EoriMeta, EoriOptions>
+struct.Eori | impl<'a> Debug for Eori<'a>
+struct.Eori | impl<'a> Send for Eori<'a>
+struct.Eori | impl<'a> Sync for Eori<'a>
+struct.Eori | pub struct Eori<'a>(/* private fields */);
+struct.EoriMeta | #[non_exhaustive] pub struct EoriMeta { pub request_id: String, pub source: String, pub source_status: SourceStatus, pub cached: bool, pub stale: bool, pub cached_at: Option<OffsetDateTime>, pub mode: Option<String>, pub request_duration: Duration, }
+struct.EoriMeta | impl Clone for EoriMeta
+struct.EoriMeta | impl Debug for EoriMeta
+struct.EoriMeta | impl Send for EoriMeta
+struct.EoriMeta | impl Serialize for EoriMeta
+struct.EoriMeta | impl Sync for EoriMeta
+struct.EoriMeta | impl<'de> Deserialize<'de> for EoriMeta
+struct.EoriOptions | impl Debug for EoriOptions
+struct.EoriOptions | impl Send for EoriOptions
+struct.EoriOptions | impl Sync for EoriOptions
+struct.EoriOptions | pub struct EoriOptions(/* private fields */);
+struct.EoriValidation | #[non_exhaustive] pub struct EoriValidation { pub valid: bool, pub eori_number: String, pub country_code: String, pub company: Option<Company>, pub requested_at: OffsetDateTime, }
+struct.EoriValidation | impl Clone for EoriValidation
+struct.EoriValidation | impl Debug for EoriValidation
+struct.EoriValidation | impl Send for EoriValidation
+struct.EoriValidation | impl Serialize for EoriValidation
+struct.EoriValidation | impl Sync for EoriValidation
+struct.EoriValidation | impl<'de> Deserialize<'de> for EoriValidation
+struct.Error | impl Clone for Error
+struct.Error | impl Debug for Error
+struct.Error | impl Display for Error
+struct.Error | impl Error
+struct.Error | impl Error for Error
+struct.Error | impl Error | pub fn code(&self) -> &str
+struct.Error | impl Error | pub fn info(&self) -> Option<&ErrorInfo>
+struct.Error | impl Error | pub fn kind(&self) -> ErrorKind
+struct.Error | impl Error | pub fn rate_limit(&self) -> &RateLimit
+struct.Error | impl Error | pub fn request_id(&self) -> Option<&str>
+struct.Error | impl Error | pub fn retryable(&self) -> bool
+struct.Error | impl Error | pub fn status(&self) -> Option<u16>
+struct.Error | impl Error | pub fn validation_id(&self) -> Option<&str>
+struct.Error | impl Send for Error
+struct.Error | impl Sync for Error
+struct.Error | pub struct Error(/* private fields */);
+struct.ErrorInfo | #[non_exhaustive] pub struct ErrorInfo { pub code: String, pub message: String, pub docs_url: Option<String>, pub vat_number: Option<String>, pub requester_vat_number: Option<String>, pub eori_number: Option<String>, pub details: Option<Vec<FieldIssue>>, pub plan: Option<String>, pub limit: Option<u64>, pub resets_at: Option<OffsetDateTime>, pub upgrade_url: Option<String>, }
+struct.ErrorInfo | impl Clone for ErrorInfo
+struct.ErrorInfo | impl Debug for ErrorInfo
+struct.ErrorInfo | impl Send for ErrorInfo
+struct.ErrorInfo | impl Serialize for ErrorInfo
+struct.ErrorInfo | impl Sync for ErrorInfo
+struct.ErrorInfo | impl<'de> Deserialize<'de> for ErrorInfo
+struct.FailedMeta | #[non_exhaustive] pub struct FailedMeta { pub vat_number: String, }
+struct.FailedMeta | impl Clone for FailedMeta
+struct.FailedMeta | impl Debug for FailedMeta
+struct.FailedMeta | impl Send for FailedMeta
+struct.FailedMeta | impl Serialize for FailedMeta
+struct.FailedMeta | impl Sync for FailedMeta
+struct.FailedMeta | impl<'de> Deserialize<'de> for FailedMeta
+struct.FieldIssue | #[non_exhaustive] pub struct FieldIssue { pub field: String, pub message: String, }
+struct.FieldIssue | impl Clone for FieldIssue
+struct.FieldIssue | impl Debug for FieldIssue
+struct.FieldIssue | impl Send for FieldIssue
+struct.FieldIssue | impl Serialize for FieldIssue
+struct.FieldIssue | impl Sync for FieldIssue
+struct.FieldIssue | impl<'de> Deserialize<'de> for FieldIssue
+struct.HttpRequest | #[non_exhaustive] pub struct HttpRequest { pub method: &'static str, pub url: String, pub headers: BTreeMap<String, String>, pub body: Option<Vec<u8>>, pub timeout: Duration, }
+struct.HttpRequest | impl Clone for HttpRequest
+struct.HttpRequest | impl Debug for HttpRequest
+struct.HttpRequest | impl Send for HttpRequest
+struct.HttpRequest | impl Sync for HttpRequest
+struct.HttpResponse | #[non_exhaustive] pub struct HttpResponse { pub status: u16, pub headers: BTreeMap<String, String>, pub body: Vec<u8>, }
+struct.HttpResponse | impl Clone for HttpResponse
+struct.HttpResponse | impl Debug for HttpResponse
+struct.HttpResponse | impl HttpResponse
+struct.HttpResponse | impl HttpResponse | pub fn header(self, name: &str, value: impl Into<String>) -> Self
+struct.HttpResponse | impl HttpResponse | pub fn new(status: u16, body: impl Into<Vec<u8>>) -> Self
+struct.HttpResponse | impl Send for HttpResponse
+struct.HttpResponse | impl Sync for HttpResponse
+struct.ItemError | #[non_exhaustive] pub struct ItemError { pub code: String, pub message: String, pub vat_number: Option<String>, }
+struct.ItemError | impl Clone for ItemError
+struct.ItemError | impl Debug for ItemError
+struct.ItemError | impl Send for ItemError
+struct.ItemError | impl Serialize for ItemError
+struct.ItemError | impl Sync for ItemError
+struct.ItemError | impl<'de> Deserialize<'de> for ItemError
+struct.ItemMeta | #[non_exhaustive] pub struct ItemMeta { pub source: Option<String>, pub source_status: Option<SourceStatus>, pub cached: Option<bool>, pub stale: Option<bool>, pub cached_at: Option<OffsetDateTime>, }
+struct.ItemMeta | impl Clone for ItemMeta
+struct.ItemMeta | impl Debug for ItemMeta
+struct.ItemMeta | impl Send for ItemMeta
+struct.ItemMeta | impl Serialize for ItemMeta
+struct.ItemMeta | impl Sync for ItemMeta
+struct.ItemMeta | impl<'de> Deserialize<'de> for ItemMeta
+struct.OtherRate | #[non_exhaustive] pub struct OtherRate { pub rate: Number, pub type: String, }
+struct.OtherRate | impl Clone for OtherRate
+struct.OtherRate | impl Debug for OtherRate
+struct.OtherRate | impl Send for OtherRate
+struct.OtherRate | impl Serialize for OtherRate
+struct.OtherRate | impl Sync for OtherRate
+struct.OtherRate | impl<'de> Deserialize<'de> for OtherRate
+struct.RateLimit | #[non_exhaustive] pub struct RateLimit { pub limit: Option<u64>, pub remaining: Option<u64>, pub reset: Option<OffsetDateTime>, pub burst_limit: Option<u64>, pub burst_remaining: Option<u64>, pub retry_after: Option<Duration>, }
+struct.RateLimit | impl Clone for RateLimit
+struct.RateLimit | impl Debug for RateLimit
+struct.RateLimit | impl Default for RateLimit
+struct.RateLimit | impl Eq for RateLimit
+struct.RateLimit | impl PartialEq for RateLimit
+struct.RateLimit | impl Send for RateLimit
+struct.RateLimit | impl Sync for RateLimit
+struct.Rates | impl Rates<'_>
+struct.Rates | impl Rates<'_> | pub fn get(&self, country: impl AsRef<str>) -> Request<VatRates, RequestMeta>
+struct.Rates | impl Rates<'_> | pub fn list(&self) -> Request<Vec<VatRates>, RatesMeta>
+struct.Rates | impl<'a> Debug for Rates<'a>
+struct.Rates | impl<'a> Send for Rates<'a>
+struct.Rates | impl<'a> Sync for Rates<'a>
+struct.Rates | pub struct Rates<'a>(/* private fields */);
+struct.RatesMeta | #[non_exhaustive] pub struct RatesMeta { pub request_id: String, pub count: u64, }
+struct.RatesMeta | impl Clone for RatesMeta
+struct.RatesMeta | impl Debug for RatesMeta
+struct.RatesMeta | impl Send for RatesMeta
+struct.RatesMeta | impl Serialize for RatesMeta
+struct.RatesMeta | impl Sync for RatesMeta
+struct.RatesMeta | impl<'de> Deserialize<'de> for RatesMeta
+struct.RejectedItem | #[non_exhaustive] pub struct RejectedItem { pub vat_number: String, pub error: ItemError, }
+struct.RejectedItem | impl Clone for RejectedItem
+struct.RejectedItem | impl Debug for RejectedItem
+struct.RejectedItem | impl Send for RejectedItem
+struct.RejectedItem | impl Serialize for RejectedItem
+struct.RejectedItem | impl Sync for RejectedItem
+struct.RejectedItem | impl<'de> Deserialize<'de> for RejectedItem
+struct.Request | impl Request<DeliveryPage, RequestMeta, DeliveryOptions>
+struct.Request | impl Request<DeliveryPage, RequestMeta, DeliveryOptions> | pub fn cursor(self, id: impl Into<String>) -> Self
+struct.Request | impl Request<DeliveryPage, RequestMeta, DeliveryOptions> | pub fn limit(self, value: u8) -> Self
+struct.Request | impl Request<DeliveryPage, RequestMeta, DeliveryOptions> | pub fn status(self, value: DeliveryStatus) -> Self
+struct.Request | impl Request<EoriValidation, EoriMeta, EoriOptions>
+struct.Request | impl Request<EoriValidation, EoriMeta, EoriOptions> | pub fn cache(self, value: bool) -> Self
+struct.Request | impl Request<WebhookConfig, RequestMeta, ConfigOptions>
+struct.Request | impl Request<WebhookConfig, RequestMeta, ConfigOptions> | pub fn enabled(self, value: bool) -> Self
+struct.Request | impl<T, M, O> Debug for Request<T, M, O>
+struct.Request | impl<T, M, O> Request<T, M, O>
+struct.Request | impl<T, M, O> Request<T, M, O> | pub fn request_id(self, value: impl Into<String>) -> Self
+struct.Request | impl<T, M, O> Send for Request<T, M, O> where T: Send, M: Send, O: Send,
+struct.Request | impl<T, M, O> Sync for Request<T, M, O> where T: Sync, M: Sync, O: Sync,
+struct.Request | impl<T, M> Request<T, M, VatOptions>
+struct.Request | impl<T, M> Request<T, M, VatOptions> | pub fn cache(self, value: bool) -> Self
+struct.Request | impl<T, M> Request<T, M, VatOptions> | pub fn fallback(self, value: bool) -> Self
+struct.Request | impl<T, M> Request<T, M, VatOptions> | pub fn requester_vat_number(self, value: impl Into<String>) -> Self
+struct.Request | impl<T: DeserializeOwned, M: DeserializeOwned, O> Request<T, M, O>
+struct.Request | impl<T: DeserializeOwned, M: DeserializeOwned, O> Request<T, M, O> | pub async fn send(self) -> Result<Response<T, M>>
+struct.Request | pub struct Request<T, M, O = ()> { /* private fields */ }
+struct.RequestMeta | #[non_exhaustive] pub struct RequestMeta { pub request_id: String, }
+struct.RequestMeta | impl Clone for RequestMeta
+struct.RequestMeta | impl Debug for RequestMeta
+struct.RequestMeta | impl Send for RequestMeta
+struct.RequestMeta | impl Serialize for RequestMeta
+struct.RequestMeta | impl Sync for RequestMeta
+struct.RequestMeta | impl<'de> Deserialize<'de> for RequestMeta
+struct.Response | #[non_exhaustive] pub struct Response<T, M> { pub data: T, pub meta: M, pub status: u16, pub rate_limit: RateLimit, }
+struct.Response | impl<T, M> Debug for Response<T, M>
+struct.Response | impl<T, M> Send for Response<T, M> where T: Send, M: Send,
+struct.Response | impl<T, M> Sync for Response<T, M> where T: Sync, M: Sync,
+struct.Response | impl<T: Clone, M: Clone> Clone for Response<T, M>
+struct.Submission | #[non_exhaustive] pub struct Submission { pub request_id: String, pub status: String, pub vat_number: String, }
+struct.Submission | impl Clone for Submission
+struct.Submission | impl Debug for Submission
+struct.Submission | impl Send for Submission
+struct.Submission | impl Serialize for Submission
+struct.Submission | impl Sync for Submission
+struct.Submission | impl<'de> Deserialize<'de> for Submission
+struct.TestEvent | #[non_exhaustive] pub struct TestEvent { pub message: String, }
+struct.TestEvent | impl Clone for TestEvent
+struct.TestEvent | impl Debug for TestEvent
+struct.TestEvent | impl Send for TestEvent
+struct.TestEvent | impl Serialize for TestEvent
+struct.TestEvent | impl Sync for TestEvent
+struct.TestEvent | impl<'de> Deserialize<'de> for TestEvent
+struct.ValidationEventMeta | #[non_exhaustive] pub struct ValidationEventMeta { pub request_id: String, pub source: String, pub source_status: SourceStatus, pub cached: bool, pub stale: bool, pub cached_at: Option<OffsetDateTime>, }
+struct.ValidationEventMeta | impl Clone for ValidationEventMeta
+struct.ValidationEventMeta | impl Debug for ValidationEventMeta
+struct.ValidationEventMeta | impl Send for ValidationEventMeta
+struct.ValidationEventMeta | impl Serialize for ValidationEventMeta
+struct.ValidationEventMeta | impl Sync for ValidationEventMeta
+struct.ValidationEventMeta | impl<'de> Deserialize<'de> for ValidationEventMeta
+struct.ValidationFailure | #[non_exhaustive] pub struct ValidationFailure { pub vat_number: String, pub requester_vat_number: Option<String>, }
+struct.ValidationFailure | impl Clone for ValidationFailure
+struct.ValidationFailure | impl Debug for ValidationFailure
+struct.ValidationFailure | impl Send for ValidationFailure
+struct.ValidationFailure | impl Serialize for ValidationFailure
+struct.ValidationFailure | impl Sync for ValidationFailure
+struct.ValidationFailure | impl<'de> Deserialize<'de> for ValidationFailure
+struct.Vat | impl Vat<'_>
+struct.Vat | impl Vat<'_> | pub fn submit( &self, number: impl Into<String>, ) -> Request<Submission, RequestMeta, VatOptions>
+struct.Vat | impl Vat<'_> | pub fn submit_batch<I, S>( &self, numbers: I, ) -> Request<BatchSubmission, RequestMeta, VatOptions> where I: IntoIterator<Item = S>, S: Into<String>,
+struct.Vat | impl Vat<'_> | pub fn validate( &self, vat_number: impl Into<String>, ) -> Request<VatValidation, VatMeta, VatOptions>
+struct.Vat | impl Vat<'_> | pub fn validate_batch<I, S>( &self, numbers: I, ) -> Request<VatBatch, BatchMeta, VatOptions> where I: IntoIterator<Item = S>, S: Into<String>,
+struct.Vat | impl<'a> Clone for Vat<'a>
+struct.Vat | impl<'a> Debug for Vat<'a>
+struct.Vat | impl<'a> Send for Vat<'a>
+struct.Vat | impl<'a> Sync for Vat<'a>
+struct.Vat | pub struct Vat<'a>(/* private fields */);
+struct.VatBatch | #[non_exhaustive] pub struct VatBatch { pub results: Vec<BatchItem>, pub summary: BatchSummary, }
+struct.VatBatch | impl Clone for VatBatch
+struct.VatBatch | impl Debug for VatBatch
+struct.VatBatch | impl Send for VatBatch
+struct.VatBatch | impl Serialize for VatBatch
+struct.VatBatch | impl Sync for VatBatch
+struct.VatBatch | impl<'de> Deserialize<'de> for VatBatch
+struct.VatMeta | #[non_exhaustive] pub struct VatMeta { pub request_id: String, pub source: String, pub source_status: SourceStatus, pub cached: bool, pub stale: bool, pub cached_at: Option<OffsetDateTime>, pub mode: Option<String>, pub request_duration: Duration, }
+struct.VatMeta | impl Clone for VatMeta
+struct.VatMeta | impl Debug for VatMeta
+struct.VatMeta | impl Eq for VatMeta
+struct.VatMeta | impl PartialEq for VatMeta
+struct.VatMeta | impl Send for VatMeta
+struct.VatMeta | impl Serialize for VatMeta
+struct.VatMeta | impl Sync for VatMeta
+struct.VatMeta | impl<'de> Deserialize<'de> for VatMeta
+struct.VatOptions | impl Debug for VatOptions
+struct.VatOptions | impl Send for VatOptions
+struct.VatOptions | impl Sync for VatOptions
+struct.VatOptions | pub struct VatOptions(/* private fields */);
+struct.VatRates | #[non_exhaustive] pub struct VatRates { pub country_code: String, pub country_name: String, pub currency: String, pub standard_rate: Number, pub other_rates: Vec<OtherRate>, pub updated_at: OffsetDateTime, }
+struct.VatRates | impl Clone for VatRates
+struct.VatRates | impl Debug for VatRates
+struct.VatRates | impl Send for VatRates
+struct.VatRates | impl Serialize for VatRates
+struct.VatRates | impl Sync for VatRates
+struct.VatRates | impl<'de> Deserialize<'de> for VatRates
+struct.VatValidation | #[non_exhaustive] pub struct VatValidation { pub valid: bool, pub vat_number: String, pub country_code: String, pub company: Option<Company>, pub requested_at: OffsetDateTime, pub consultation_number: Option<String>, }
+struct.VatValidation | impl Clone for VatValidation
+struct.VatValidation | impl Debug for VatValidation
+struct.VatValidation | impl Eq for VatValidation
+struct.VatValidation | impl PartialEq for VatValidation
+struct.VatValidation | impl Send for VatValidation
+struct.VatValidation | impl Serialize for VatValidation
+struct.VatValidation | impl Sync for VatValidation
+struct.VatValidation | impl<'de> Deserialize<'de> for VatValidation
+struct.WebhookAttempt | #[non_exhaustive] pub struct WebhookAttempt { pub success: bool, pub status_code: Option<u16>, pub duration: Duration, }
+struct.WebhookAttempt | impl Clone for WebhookAttempt
+struct.WebhookAttempt | impl Debug for WebhookAttempt
+struct.WebhookAttempt | impl Send for WebhookAttempt
+struct.WebhookAttempt | impl Serialize for WebhookAttempt
+struct.WebhookAttempt | impl Sync for WebhookAttempt
+struct.WebhookAttempt | impl<'de> Deserialize<'de> for WebhookAttempt
+struct.WebhookConfig | #[non_exhaustive] pub struct WebhookConfig { pub url: String, pub signing_secret: String, pub enabled: bool, pub created_at: OffsetDateTime, }
+struct.WebhookConfig | impl Clone for WebhookConfig
+struct.WebhookConfig | impl Debug for WebhookConfig
+struct.WebhookConfig | impl Send for WebhookConfig
+struct.WebhookConfig | impl Serialize for WebhookConfig
+struct.WebhookConfig | impl Sync for WebhookConfig
+struct.WebhookConfig | impl<'de> Deserialize<'de> for WebhookConfig
+struct.WebhookDelivery | #[non_exhaustive] pub struct WebhookDelivery { pub summary: DeliverySummary, pub request_headers: BTreeMap<String, String>, pub request_payload: Map<String, Value>, pub response_body: Option<String>, }
+struct.WebhookDelivery | impl Clone for WebhookDelivery
+struct.WebhookDelivery | impl Debug for WebhookDelivery
+struct.WebhookDelivery | impl Send for WebhookDelivery
+struct.WebhookDelivery | impl Serialize for WebhookDelivery
+struct.WebhookDelivery | impl Sync for WebhookDelivery
+struct.WebhookDelivery | impl<'de> Deserialize<'de> for WebhookDelivery
+struct.WebhookVerifier | impl Clone for WebhookVerifier
+struct.WebhookVerifier | impl Debug for WebhookVerifier
+struct.WebhookVerifier | impl Send for WebhookVerifier
+struct.WebhookVerifier | impl Sync for WebhookVerifier
+struct.WebhookVerifier | impl WebhookVerifier
+struct.WebhookVerifier | impl WebhookVerifier | pub fn new(secret: impl AsRef<[u8]>) -> Result<Self>
+struct.WebhookVerifier | impl WebhookVerifier | pub fn tolerance(self, value: Duration) -> Result<Self>
+struct.WebhookVerifier | impl WebhookVerifier | pub fn verify<I, K, V>(&self, body: &[u8], headers: I) -> Result<WebhookEvent> where I: IntoIterator<Item = (K, V)>, K: AsRef<str>, V: AsRef<str>,
+struct.WebhookVerifier | impl WebhookVerifier | pub fn verify_at<I, K, V>( &self, body: &[u8], headers: I, now: SystemTime, ) -> Result<WebhookEvent> where I: IntoIterator<Item = (K, V)>, K: AsRef<str>, V: AsRef<str>,
+struct.WebhookVerifier | pub struct WebhookVerifier { /* private fields */ }
+struct.Webhooks | impl Webhooks<'_>
+struct.Webhooks | impl Webhooks<'_> | pub fn delete_config(&self) -> Request<DeletedWebhook, RequestMeta>
+struct.Webhooks | impl Webhooks<'_> | pub fn get_config(&self) -> Request<WebhookConfig, RequestMeta>
+struct.Webhooks | impl Webhooks<'_> | pub fn get_delivery( &self, id: impl AsRef<str>, ) -> Request<WebhookDelivery, RequestMeta>
+struct.Webhooks | impl Webhooks<'_> | pub fn list_deliveries( &self, ) -> Request<DeliveryPage, RequestMeta, DeliveryOptions>
+struct.Webhooks | impl Webhooks<'_> | pub fn put_config( &self, url: impl Into<String>, ) -> Request<WebhookConfig, RequestMeta, ConfigOptions>
+struct.Webhooks | impl Webhooks<'_> | pub fn replay( &self, id: impl AsRef<str>, ) -> Request<WebhookAttempt, RequestMeta>
+struct.Webhooks | impl Webhooks<'_> | pub fn test(&self) -> Request<WebhookAttempt, RequestMeta>
+struct.Webhooks | impl<'a> Debug for Webhooks<'a>
+struct.Webhooks | impl<'a> Send for Webhooks<'a>
+struct.Webhooks | impl<'a> Sync for Webhooks<'a>
+struct.Webhooks | pub struct Webhooks<'a>(/* private fields */);
+testing/struct.MockTransport | impl Clone for MockTransport
+testing/struct.MockTransport | impl Debug for MockTransport
+testing/struct.MockTransport | impl MockTransport
+testing/struct.MockTransport | impl MockTransport | pub fn assert_satisfied(&self)
+testing/struct.MockTransport | impl MockTransport | pub fn call_count(&self) -> usize
+testing/struct.MockTransport | impl MockTransport | pub fn failure(status: u16, code: &str) -> HttpResponse
+testing/struct.MockTransport | impl MockTransport | pub fn is_satisfied(&self) -> bool
+testing/struct.MockTransport | impl MockTransport | pub fn new(replies: impl IntoIterator<Item = HttpResponse>) -> Self
+testing/struct.MockTransport | impl MockTransport | pub fn vat(number: &str, valid: bool) -> HttpResponse
+testing/struct.MockTransport | impl Send for MockTransport
+testing/struct.MockTransport | impl Sync for MockTransport
+testing/struct.MockTransport | impl Transport for MockTransport
+testing/struct.MockTransport | pub struct MockTransport { /* private fields */ }
+trait.Transport | impl Transport for MockTransport
+trait.Transport | impl<F, Fut> Transport for F where F: Fn(HttpRequest) -> Fut + Send + Sync, Fut: Future<Output = Result<HttpResponse, TransportError>> + Send + 'static,
+trait.Transport | pub trait Transport: Send + Sync { // Required method fn send(&self, request: HttpRequest) -> TransportFuture<'_>; }
+type.Result | pub enum Result<T> { Ok(T), Err(Error), }
+type.Result | pub type Result<T> = Result<T, Error>;
+type.TransportFuture | pub type TransportFuture<'a> = Pin<Box<dyn Future<Output = Result<HttpResponse, TransportError>> + Send + 'a>>;

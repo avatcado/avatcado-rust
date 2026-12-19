@@ -1,0 +1,32 @@
+[package]
+name = "avatcado-consumer"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.90"
+publish = false
+
+[features]
+default = ["http"]
+http = ["avatcado/http", "dep:reqwest"]
+
+[dependencies]
+avatcado = { path = "../avatcado", version = "=0.1.0", default-features = false }
+reqwest = { version = "0.13", default-features = false, features = ["rustls"], optional = true }
+serde = "1"
+serde_json = "1"
+time = { version = "0.3.45", features = ["parsing"] }
+tokio = { version = "1", features = ["macros", "rt"] }
+
+[[bin]]
+name = "gateway-check"
+path = "src/gateway.rs"
+required-features = ["http"]
+
+[[bin]]
+name = "transport-check"
+path = "src/transport.rs"
+required-features = ["http"]
+
+[[bin]]
+name = "checkout"
+path = "src/checkout.rs"

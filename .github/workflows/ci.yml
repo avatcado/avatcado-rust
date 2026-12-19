@@ -1,0 +1,66 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_PROFILE_DEV_DEBUG: "0"
+  CARGO_PROFILE_TEST_DEBUG: "0"
+
+jobs:
+  minimum:
+    name: Rust 1.90.0
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      RUSTUP_TOOLCHAIN: "1.90.0"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install 1.90.0 --profile minimal --no-self-update
+      - run: cargo test --locked --all-features
+      - run: cargo test --locked --no-default-features
+
+  verify:
+    name: Rust 1.100.0 and packaged consumer
+    runs-on: ubuntu-24.04
+    needs: minimum
+    timeout-minutes: 40
+    env:
+      RUSTUP_TOOLCHAIN: "1.100.0"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install 1.100.0 --profile minimal --component rustfmt --component clippy --no-self-update
+      - name: Check release gates
+        run: python3 -B scripts/test_gates.py
+      - name: Fetch locked dependencies
+        run: cargo fetch --locked
+      - name: Test and install the packaged crate
+        run: python3 -B scripts/verify.py --offline --out "$RUNNER_TEMP/dist"
+      - name: Identify the verified distribution
+        id: package
+        shell: bash
+        run: |
+          set -euo pipefail
+          files=("$RUNNER_TEMP"/dist/*.crate)
+          [[ ${#files[@]} == 1 && -f "${files[0]}" && ! -L "${files[0]}" ]]
+          file="${files[0]}"
+          name=$(basename "$file")
+          [[ "$name" =~ ^avatcado-[0-9]+\.[0-9]+\.[0-9]+\.crate$ ]]
+          echo "file=$name" >> "$GITHUB_OUTPUT"
+          echo "digest=$(sha256sum "$file" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: candidate-${{ github.sha }}-${{ steps.package.outputs.digest }}-${{ steps.package.outputs.file }}
+          path: ${{ runner.temp }}/dist/${{ steps.package.outputs.file }}
+          if-no-files-found: error
+          retention-days: 7
