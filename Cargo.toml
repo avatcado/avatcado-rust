@@ -1,0 +1,38 @@
+[package]
+name = "avatcado"
+version = "0.1.0"
+authors = ["Remco de Jongh"]
+edition = "2024"
+rust-version = "1.90"
+description = "Async Avatcado client for VAT, GST, EORI, rates and signed webhooks"
+license = "MIT"
+repository = "https://github.com/avatcado/avatcado-rust"
+homepage = "https://www.avatcado.com"
+documentation = "https://docs.rs/avatcado"
+readme = "README.md"
+keywords = ["vat", "gst", "eori", "vies", "webhook"]
+categories = ["api-bindings", "asynchronous"]
+include = ["/src/**", "/README.md", "/LICENSE", "/CHANGELOG.md", "/Cargo.toml", "/Cargo.lock", "/examples/checkout.rs"]
+
+[features]
+default = ["http"]
+http = ["dep:reqwest"]
+
+[dependencies]
+hmac = "0.13"
+httpdate = "1"
+percent-encoding = "2"
+reqwest = { version = "0.13", default-features = false, features = ["rustls"], optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+time = { version = "0.3.45", features = ["formatting", "parsing", "serde"] }
+tokio = { version = "1", features = ["time"] }
+uuid = { version = "1", features = ["v4"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt", "sync", "test-util"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "deny"

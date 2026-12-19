@@ -1,0 +1,10 @@
+/.build/
+/target/
+**/target/
+__pycache__/
+.ruff_cache/
+.DS_Store
+.env
+.env.*
+*.key
+*.pem
