@@ -1,5 +1,7 @@
 # Avatcado for Rust
 
+<img src="https://www.avatcado.com/logo-512.png" width="64" height="64" alt="" />
+
 [![CI](https://github.com/avatcado/avatcado-rust/actions/workflows/ci.yml/badge.svg)](https://github.com/avatcado/avatcado-rust/actions/workflows/ci.yml)
 ![Rust 1.90](https://img.shields.io/badge/Rust-1.90%2B-126544)
 [![MIT](https://img.shields.io/badge/license-MIT-126544)](https://github.com/avatcado/avatcado-rust/blob/main/LICENSE)
