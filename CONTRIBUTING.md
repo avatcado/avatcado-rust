@@ -28,18 +28,11 @@ Run `cargo run --locked --example checkout` for a quick offline demonstration. I
 
 ## Dependency updates
 
-The consumer has a separate lockfile and imports the packaged SDK by exact version. Use the same external crate versions and checksums as the root. When changing the SDK version, update `scripts/runner/Cargo.toml` too. To refresh the consumer lock after updating the root lock, run these commands from the repository root.
+The consumer has a separate lockfile and imports the packaged SDK by exact version. Use the same external crate versions and checksums as the root. When changing the SDK version, update `scripts/runner/Cargo.toml` too. For a dependency update, run this from the repository root to copy the locked graph while preserving the local consumer entry.
 
 ```sh
-work=$(mktemp -d)
-mkdir "$work/avatcado" "$work/runner"
-cp Cargo.toml "$work/avatcado/"
-cp -R src examples "$work/avatcado/"
-cp scripts/runner/Cargo.toml "$work/runner/"
-cp Cargo.lock "$work/runner/"
-host=$(rustc -vV | sed -n 's/^host: //p')
-cargo metadata --format-version 1 --filter-platform "$host" --manifest-path "$work/runner/Cargo.toml" >/dev/null
-cp "$work/runner/Cargo.lock" scripts/runner/Cargo.lock
+python3 -B scripts/sync_runner.py
+python3 -B scripts/test_gates.py
 ```
 
 Review both lockfile diffs and rerun verification before submitting. Weekly Dependabot checks cover Cargo and GitHub Actions.

@@ -15,6 +15,30 @@ class SafetyTest(unittest.TestCase):
         self.addCleanup(work.cleanup)
         self.root = Path(work.name)
 
+    def test_refresh_runner_lock(self):
+        import tomllib
+        from sync_runner import refresh, ROOT
+
+        root = (ROOT / "Cargo.lock").read_text()
+        runner = (ROOT / "scripts/runner/Cargo.lock").read_text()
+        self.assertEqual(refresh(root, runner), runner)
+        for name in ("tokio", "uuid"):
+            with self.subTest(name=name):
+                current = next(p for p in tomllib.loads(root)["package"] if p["name"] == name)
+                old = 'name = "' + name + '"\nversion = "' + current["version"] + '"'
+                updated = root.replace(old, 'name = "' + name + '"\nversion = "1.999.0"')
+                updated = updated.replace(current["checksum"], "a" * 64)
+                pkgs = tomllib.loads(updated)["package"]
+                with self.assertRaises(RuntimeError):
+                    check_locks(pkgs, tomllib.loads(runner)["package"])
+                result = refresh(updated, runner)
+                check_locks(pkgs, tomllib.loads(result)["package"])
+                self.assertEqual(refresh(updated, result), result)
+        with self.assertRaises(ValueError):
+            refresh(root, root)
+        with self.assertRaises(ValueError):
+            refresh(runner, runner)
+
     def test_missing_contract(self):
         with self.assertRaises(RuntimeError):
             check_tests("test completed ... ok\n")
